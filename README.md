@@ -2,143 +2,80 @@
 
 # `>_ DANIEL DAYAN`
 
-**Junior SOC Analyst & Junior Penetration Tester**
+**Junior SOC Analyst & Penetration Tester**
 
-[![Live Site](https://img.shields.io/badge/Portfolio-0xdnd.github.io-00e58d?style=for-the-badge&logo=googlechrome&logoColor=black)](https://0xdnd.github.io)
-[![ZeroBox](https://img.shields.io/badge/Open_Source-ZeroBox_(ctftracker.com)-38bdf8?style=for-the-badge&logo=firefoxbrowser&logoColor=white)](https://ctftracker.com)
-[![ZeroBox Traction](https://img.shields.io/badge/ZeroBox_Traction-4%2C000%2B_Visitors-00e58d?style=for-the-badge&logo=googlechrome&logoColor=black)](https://ctftracker.com)
-[![ZeroBox Stack](https://img.shields.io/badge/Stack-React_%7C_TypeScript_%7C_Tauri-38bdf8?style=for-the-badge&logo=react&logoColor=white)](https://ctftracker.com)
+[![Live Site](https://img.shields.io/badge/Portfolio-0xdnd.github.io-58b4ff?style=for-the-badge&logo=googlechrome&logoColor=black)](https://0xdnd.github.io)
+[![ZeroBox](https://img.shields.io/badge/Source_Available-ZeroBox_v2.6.0-1d4472?style=for-the-badge&logo=firefoxbrowser&logoColor=white)](https://ctftracker.com)
+[![ZeroBox Traction](https://img.shields.io/badge/ZeroBox_Traction-20%2C000%2B_Visitors-58b4ff?style=for-the-badge&logo=googlechrome&logoColor=black)](https://ctftracker.com)
 [![GitHub Repo](https://img.shields.io/badge/GitHub-0xdnd%2Fctf--tracker-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/0xdnd/ctf-tracker)
-[![CTFs Solved](https://img.shields.io/badge/CTFs_Solved-50%2B_Rooted-00e58d?style=for-the-badge&logo=hackthebox&logoColor=white)](https://0xdnd.github.io/#ctf)
+[![CTFs Solved](https://img.shields.io/badge/CTFs_Solved-60%2B_Rooted-1d4472?style=for-the-badge&logo=hackthebox&logoColor=white)](https://0xdnd.github.io/#labs)
 
 </div>
 
 ---
 
-## >_ About
+## `>_` About
 
-Junior SOC analyst and junior penetration tester. Trained on QRadar, Splunk SOAR and Fortinet at ITQ; I practise Active Directory attacks in my own lab.
+Junior SOC analyst and penetration tester trained on Cisco IOS XE, FortiGate NGFW, IBM QRadar SIEM, and Splunk SOAR across ITQ College's 650-hour Cyber Security Implementer program. Creator of ZeroBox (`ctftracker.com`), active home Active Directory lab operator, and 3-year IDF Service Coordinator experienced in confidential SLA-driven operations.
 
-**Central Israel · Available immediately · Hebrew & English**
+**Central Israel | Available immediately | Hebrew (Native) & English (Very Good)**
 
-- **Creator of [ZeroBox](https://ctftracker.com) ([GitHub: 0xdnd/ctf-tracker](https://github.com/0xdnd/ctf-tracker))**: an open-source penetration testing workspace in React & TypeScript with 4,000+ visitors (web app and Tauri desktop app). Features a catalog of 1,000+ HTB & THM machines, 131 reverse shell templates, an 8-phase methodology, a multi-host Nmap XML importer with one-click attack graphs, a masked credential & hash vault, a CVSS v3.1 Markdown report generator, and a timed exam simulator (OSCP, CRTO, OSEP, CRTP) with ZIP submission export.
-- **50+ machines rooted across Hack The Box, TryHackMe and picoCTF**, including 2 active-season HTB machines (Reactor & Kobold), plus 30 completed HTB Academy modules.
-- **Active Directory Homelab**: an Active Directory domain with two domain-joined Windows machines, plus a Linux VPN server for remote access to the lab. Used to practise AD attack paths such as Kerberoasting and BloodHound recon.
-- **Cyber Security Implementer Program, ITQ College** (2024 - 2025, 650 hours, Cisco and Fortinet specialization): Cisco IOS XE, FortiGate NGFW (simulated two-site Israel-USA network), Windows Server 2022 AD, LPI Linux Essentials, IBM QRadar SIEM with WinCollect, Splunk SOAR. Completed alongside the final year of IDF service (IDF-funded civilian program).
-- **Currently learning**: HTB Academy CPTS and CWES paths.
-- **3-year IDF military service**: Service Coordinator investigating hundreds of sensitive soldier entitlement cases in SAP, maintaining strict data confidentiality and high accuracy under daily SLAs and CRM workflows.
-
----
-
-## >_ Featured Projects
-
-### 1. [ZeroBox (ctftracker.com)](https://ctftracker.com): CTF Tracker & Penetration Testing Workspace
-- **Links**: [Live App: ctftracker.com](https://ctftracker.com) · [Open Source Repo: GitHub (0xdnd/ctf-tracker)](https://github.com/0xdnd/ctf-tracker)
-- **Problem**: Progress across 1,000+ HTB and TryHackMe machines was scattered, there was no realistic timed exam practice, and ports, reverse shells and evidence notes were copied around by hand during recon.
-- **What I built**: An offline-first workspace in React and TypeScript, shipped as a web app and a Tauri desktop app: a 1,000+ machine catalog, 131 reverse shell templates, an 8-phase methodology, a multi-host Nmap XML importer with one-click attack graphs, a masked credential and hash vault, a CVSS v3.1 Markdown report generator, and a timed exam simulator (OSCP, CRTO, OSEP, CRTP and more) with ZIP submission export.
-- **Result**: 4,000+ visitors at `ctftracker.com`, open source on GitHub (`0xdnd/ctf-tracker`). Runs fully offline with no accounts and no cloud telemetry; data stays in the browser (IndexedDB / LocalStorage).
-- **Stack**: React, TypeScript, Tauri Desktop, IndexedDB, Nmap XML, CVSS v3.1.
-
-### 2. Active Directory Homelab
-- **Problem**: Active Directory attack paths like Kerberoasting are hard to understand from reading alone; I wanted a safe environment of my own to practise them hands-on.
-- **What I built**: An Active Directory domain with two domain-joined Windows machines, plus a Linux VPN server for remote access to the lab.
-- **Result**: A working lab where I practise AD attack paths end to end, including Kerberoasting and BloodHound recon.
-- **Stack**: Active Directory, BloodHound, Kerberoasting.
+- **Creator of [ZeroBox](https://ctftracker.com) ([`0xdnd/ctf-tracker`](https://github.com/0xdnd/ctf-tracker))**: offline-first source-available (ZNSL-1.0) penetration testing workspace in React 18, TypeScript, Vite, Tailwind CSS, Zustand, Tauri desktop, IndexedDB, and Vitest (`v2.6.0`, zero telemetry). Generated **20,000+ unique visitors**, **55,000+ pageviews**, and **206,000+ requests** since Oct 7, 2026 (peak 1,999 on Nov 15), with 69 GitHub stars and 6 forks. Includes a catalog of **2,186 machines** (560 retired + 20 active HTB, 559 THM, 339 OffSec Proving Grounds, 708 VulnHub), 131 reverse shells with matching listeners, dynamic cheatsheets, multi-host Nmap scan parsing with attack graphs, a loot vault identifying 20+ hash formats, Markdown/HTML Writeup Studio, 90-day readiness analytics, and a 7-track 24h exam simulator (OSCP, CPTS, CRTO, OSEP, CRTP, PNPT, OSWE).
+- **Enterprise Lab Architecture (ITQ College, 650 hours, 2024 - 2025)**: Cyber Security Implementer program (Cisco & Fortinet specialization; 400h instruction + 250h hands-on lab, completed alongside my final year of IDF service through an IDF-funded civilian program). Configured Cisco IOS XE routers/switches, a simulated two-site Israel-USA FortiGate NGFW topology with Site-to-Site IPsec VPN, Windows Server 2022 AD/GPO, Linux administration, IBM QRadar SIEM (`192.168.181.144/32`) with IBM WinCollect `10.1.8` over FortiGate `LAN-to-QRadar` (`Syslog TCP/UDP 514`, verified Windows Security Event ID `4720`), and Splunk SOAR.
+- **Home Active Directory Lab (Personal)**: Independent AD domain with two domain-joined Windows hosts and a Linux VPN server used to practice end-to-end Kerberoasting, BloodHound AD reconnaissance, and defensive log visibility.
+- **CTFs & Verified HTB Academy Transcript (Nov 21, 2026)**: **60+ machines rooted** across Hack The Box, TryHackMe, and picoCTF — including **2 active-season HTB roots** (`Reactor` & `Kobold`, zero spoilers) — plus **32 completed HTB Academy modules (100%)**, **262 targets compromised**, **1 path completed** (*Cracking into Hack the Box*), and **Top 5%** Academy rank (`xXDNDXx`, `#1826921`). Currently pursuing **HTB CPTS** and **HTB CWES**.
+- **IDF Military Service (2022 - 2025, 3 years)**: Service Coordinator, Soldier Benefits — Israel Defense Forces (IDF). Investigated and resolved hundreds of sensitive eligibility cases in SAP ERP and CRM ticketing workflows under strict daily SLAs and data confidentiality.
 
 ---
 
-## >_ CTFs & Security Labs
+## `>_` Featured Projects
 
-| Metric | Achievement | Scope / Domain |
+### 1. [ZeroBox (`ctftracker.com`)](https://ctftracker.com) — CTF Tracker & Penetration Testing Workspace
+- **Links**: [Live App (`ctftracker.com`)](https://ctftracker.com) | [Source-Available Repo (ZNSL-1.0, `0xdnd/ctf-tracker`)](https://github.com/0xdnd/ctf-tracker)
+- **Problem**: Progress across thousands of HTB, TryHackMe, Proving Grounds, and VulnHub machines was scattered across notes and spreadsheets, with no realistic offline timed exam practice or structured evidence handling.
+- **Built**: Offline-first React 18, TypeScript, Vite, Tailwind CSS, Zustand, Tauri desktop, IndexedDB, and Vitest suite (`v2.6.0`): 2,186 cataloged targets (560 retired + 20 active HTB, 559 THM, 339 Proving Grounds, 708 VulnHub), 131 reverse shells with matching listeners, dynamic cheatsheets, multi-host Nmap scan parser with attack graphs, loot vault identifying 20+ hash formats, Markdown/HTML Writeup Studio, 90-day readiness analytics, and a 7-track 24h exam simulator (OSCP, CPTS, CRTO, OSEP, CRTP, PNPT, OSWE).
+- **Traction**: **20,000+ unique visitors**, **55,000+ pageviews**, and **206,000+ requests** since Oct 7, 2026 (launch day: 95; peak day Nov 15: 1,999); 69 GitHub stars, 6 forks; zero accounts and zero cloud telemetry.
+
+### 2. Home Active Directory Lab (Personal)
+- **Built**: Independent Active Directory domain with two domain-joined Windows hosts and a Linux VPN server for remote access.
+- **Focus**: End-to-end Active Directory attack paths (Kerberoasting, BloodHound AD recon) paired with Windows security telemetry review.
+
+---
+
+## `>_` CTFs, SOC Detection & HTB Academy
+
+| Metric | Verified Result | Scope |
 | :--- | :--- | :--- |
-| **50+** | Machines Rooted | Hack The Box, TryHackMe & picoCTF |
-| **2 Active** | Live Season Roots | Reactor & Kobold (zero spoilers) |
-| **30** | HTB Academy Modules | Active Directory, web exploitation & post-exploitation |
+| **60+** | Machines Rooted | Hack The Box, TryHackMe & picoCTF |
+| **2 Active** | Live Season HTB Roots | Reactor & Kobold (zero spoilers) |
+| **32** | HTB Academy Modules (100%) | Verified transcript (Nov 21, 2026) — 262 targets, Top 5% |
 
-### Featured Machines
+### Selected Attack-to-Detection Breakdown
 
-| Target | Platform | Core Attack Vector |
-| :--- | :--- | :--- |
-| **TwoMillion** | Hack The Box | API enumeration → admin via API → command injection in /api/v1/admin/vpn/generate → CVE-2023-0386 OverlayFS kernel privesc |
-| **Blue** | Hack The Box | MS17-010 EternalBlue: SMBv1 (srv.sys) remote code execution → NT AUTHORITY\SYSTEM |
-| **Cap** | Hack The Box | IDOR on PCAP export → plaintext credential sniffing → Python cap_setuid SUID |
-| **Support** | TryHackMe | Pentest of the Support Ops web platform: vulnerability discovery → exploitation → remote code execution |
-
----
-
-## >_ Skills
-
-### Defensive Security & SOC
-
-![IBM QRadar SIEM](https://img.shields.io/badge/IBM_QRadar_SIEM-0284c7?style=flat-square&logo=ibm&logoColor=white)
-![WinCollect](https://img.shields.io/badge/WinCollect_Agent-0284c7?style=flat-square)
-![Splunk SOAR](https://img.shields.io/badge/Splunk_SOAR-0284c7?style=flat-square&logo=splunk&logoColor=white)
-![FortiGate NGFW](https://img.shields.io/badge/FortiGate_NGFW_(Two--Site_Israel--USA)-0284c7?style=flat-square&logo=fortinet&logoColor=white)
-![Antivirus & Web Filtering](https://img.shields.io/badge/Antivirus_%26_Web_Filtering-0284c7?style=flat-square)
-![Windows Audit Policy](https://img.shields.io/badge/Windows_Audit_Policy-0284c7?style=flat-square)
-![Syslog Forwarding](https://img.shields.io/badge/Syslog_Forwarding-0284c7?style=flat-square)
-![Alert Triage](https://img.shields.io/badge/Alert_Triage-0284c7?style=flat-square)
-![Log Investigation](https://img.shields.io/badge/Log_Investigation-0284c7?style=flat-square)
-![Wireshark](https://img.shields.io/badge/Wireshark-0284c7?style=flat-square&logo=wireshark&logoColor=white)
-![tcpdump](https://img.shields.io/badge/tcpdump-0284c7?style=flat-square)
-
-### Offensive Tools & Pentesting
-
-![Nmap](https://img.shields.io/badge/Nmap-059669?style=flat-square&logo=nmap&logoColor=white)
-![Burp Suite](https://img.shields.io/badge/Burp_Suite-059669?style=flat-square&logo=burpsuite&logoColor=white)
-![OWASP ZAP](https://img.shields.io/badge/OWASP_ZAP-059669?style=flat-square&logo=owasp&logoColor=white)
-![OWASP Top 10](https://img.shields.io/badge/OWASP_Top_10-059669?style=flat-square)
-![BloodHound](https://img.shields.io/badge/BloodHound-059669?style=flat-square)
-![SQLMap](https://img.shields.io/badge/SQLMap-059669?style=flat-square)
-![Metasploit](https://img.shields.io/badge/Metasploit-059669?style=flat-square&logo=metasploit&logoColor=white)
-![ffuf](https://img.shields.io/badge/ffuf-059669?style=flat-square)
-![Hashcat](https://img.shields.io/badge/Hashcat-059669?style=flat-square)
-![Hydra](https://img.shields.io/badge/Hydra-059669?style=flat-square)
-![CVSS v3.1](https://img.shields.io/badge/CVSS_v3.1-059669?style=flat-square)
-
-### Networking & Systems
-
-![Cisco IOS XE](https://img.shields.io/badge/Cisco_IOS_XE-d97706?style=flat-square&logo=cisco&logoColor=white)
-![FortiGate NGFW](https://img.shields.io/badge/FortiGate_NGFW-d97706?style=flat-square&logo=fortinet&logoColor=white)
-![802.1Q](https://img.shields.io/badge/802.1Q_VLANs-d97706?style=flat-square)
-![OSPF](https://img.shields.io/badge/OSPF-d97706?style=flat-square)
-![RIPv2](https://img.shields.io/badge/RIPv2-d97706?style=flat-square)
-![HSRP](https://img.shields.io/badge/HSRP-d97706?style=flat-square)
-![GRE & IPsec VPNs](https://img.shields.io/badge/GRE_%26_IPsec_VPNs-d97706?style=flat-square)
-![ACLs & NAT](https://img.shields.io/badge/ACLs_%26_NAT-d97706?style=flat-square)
-![Port Security](https://img.shields.io/badge/Port_Security-d97706?style=flat-square)
-![Windows Server 2022](https://img.shields.io/badge/Windows_Server_2022_(AD%2FGPO)-d97706?style=flat-square&logo=windows&logoColor=white)
-![LPI Linux Essentials](https://img.shields.io/badge/LPI_Linux_Essentials-d97706?style=flat-square&logo=linux&logoColor=white)
-![Kali & Ubuntu](https://img.shields.io/badge/Kali_%26_Ubuntu_(Netplan%2FSSH)-d97706?style=flat-square&logo=linux&logoColor=white)
-![VMware](https://img.shields.io/badge/VMware-d97706?style=flat-square&logo=vmware&logoColor=white)
-
-### Scripting & Programming
-
-![React](https://img.shields.io/badge/React-7c3aed?style=flat-square&logo=react&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-7c3aed?style=flat-square&logo=typescript&logoColor=white)
-![Python](https://img.shields.io/badge/Python-7c3aed?style=flat-square&logo=python&logoColor=white)
-![PowerShell](https://img.shields.io/badge/PowerShell-7c3aed?style=flat-square&logo=powershell&logoColor=white)
-![Bash](https://img.shields.io/badge/Bash-7c3aed?style=flat-square&logo=gnubash&logoColor=white)
-![SQL](https://img.shields.io/badge/SQL-7c3aed?style=flat-square&logo=postgresql&logoColor=white)
-![Git](https://img.shields.io/badge/Git-7c3aed?style=flat-square&logo=git&logoColor=white)
+| Target | Platform | Key Attack Vector | SOC Detection Angle |
+| :--- | :--- | :--- | :--- |
+| **TwoMillion** | Hack The Box | API enumeration, admin via API, command injection in `/api/v1/admin/vpn/generate`, CVE-2023-0386 OverlayFS kernel privesc | Audit API role changes and unusual child processes spawned by the web server |
+| **Blue** | Hack The Box | MS17-010 EternalBlue: SMBv1 `srv.sys` remote code execution to `NT AUTHORITY\SYSTEM` | IDS signatures for MS17-010 SMBv1 traffic on port 445 and alerting on SMBv1 activity |
+| **Cap** | Hack The Box | IDOR on PCAP export, plaintext credential sniffing, Python `cap_setuid` capability abuse | Alert on cleartext credential transfers and Linux `auditd` `execve` with `CAP_SETUID` capabilities |
+| **Support** | TryHackMe | Pentest of Support Ops web platform from vulnerability discovery and exploitation to RCE | Monitor web server child shells, anomalous WAF/web requests, and unexpected outbound connections |
 
 ---
 
-## >_ About this site
+## `>_` About This Portfolio Architecture
 
-- Single `index.html` — pure HTML/CSS/JS, zero frameworks, zero build step
-- Modern cyber architecture: Space Grotesk display typography, ambient radial orbs, interactive SOC readiness cards, dynamic CTF filtering
-- Fully responsive · respects `prefers-reduced-motion` · accessible WCAG 2.1 AA
+- **Zero-build modular static site** built for GitHub Pages (`index.html`, `styles/tokens.css`, `styles/main.css`, `scripts/app.js`, `assets/zerobox-preview.png`, `assets/favicon.svg`, `og.png`).
+- **Clean White-Navy / Dark-Navy visual system**: Crisp white-and-navy default light theme (`#ffffff`, `#132844`, `#1d4472`) with persistent black-navy dark mode toggle (`#040a15`, `#8db4e2`), `Archivo`, `Public Sans`, and `JetBrains Mono`, verified WCAG 2.1 AA contrast (`>= 5.39:1`) across both themes, real live ZeroBox `v2.6.0` workspace screenshot, expandable drawers for the 32-module HTB Academy transcript and interactive ITQ lab topology, and full `prefers-reduced-motion` support.
+- **Security & quality hardened**: Strict Content Security Policy (`script-src 'self'`, `style-src 'self' https://fonts.googleapis.com`, zero inline scripts/styles), zero `innerHTML` DOM sinks, `rel="noopener noreferrer"` on all external links, accessible WAI-ARIA tabs/zones/filters, and automated verification via `node scripts/verify_anchors.js` and `node scripts/verify_roster.js`.
 
 ---
 
-## >_ Find me
+## `>_` Find Me
 
 <div align="center">
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Daniel_Dayan-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/daniel-dayan-a66322352/)
 [![GitHub](https://img.shields.io/badge/GitHub-@0xdnd-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/0xdnd)
-[![ctftracker.com](https://img.shields.io/badge/ctftracker.com-Production_Platform-00e58d?style=flat-square&logo=googlechrome&logoColor=black)](https://ctftracker.com)
-[![Live Portfolio](https://img.shields.io/badge/Live_Portfolio-0xdnd.github.io-00e58d?style=flat-square&logo=googlechrome&logoColor=black)](https://0xdnd.github.io/)
+[![ctftracker.com](https://img.shields.io/badge/ctftracker.com-ZeroBox_v2.6.0-1d4472?style=flat-square&logo=googlechrome&logoColor=white)](https://ctftracker.com)
+[![Live Portfolio](https://img.shields.io/badge/Live_Portfolio-0xdnd.github.io-58b4ff?style=flat-square&logo=googlechrome&logoColor=black)](https://0xdnd.github.io/)
 
 </div>

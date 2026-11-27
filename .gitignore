@@ -14,6 +14,11 @@ skills-lock.json
 .system_generated/
 .tempmediaStorage/
 .user_uploaded/
+.impeccable/questions/
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/config.local.json
+.impeccable/hook.cache.json
 
 # OS & Editor Artifacts
 .DS_Store

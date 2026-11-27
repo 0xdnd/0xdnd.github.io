@@ -1,16 +1,16 @@
 import asyncio
-from playwright.async_api import async_playwright
 import pypdf
+from playwright.async_api import async_playwright
 
 html_content = """<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Daniel Dayan - Resume</title>
+<title>Daniel Dayan — Resume</title>
 <style>
   @page {
     size: A4;
-    margin: 8mm 12mm 8mm 12mm;
+    margin: 9mm 13mm 9mm 13mm;
   }
   * {
     box-sizing: border-box;
@@ -18,90 +18,83 @@ html_content = """<!DOCTYPE html>
     padding: 0;
   }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    color: #1e293b;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    color: #1c2430;
     background: #ffffff;
-    line-height: 1.28;
-    font-size: 8.5pt;
+    line-height: 1.33;
+    font-size: 8.6pt;
     -webkit-font-smoothing: antialiased;
   }
   a {
-    color: #0284c7;
+    color: #1d4472;
     text-decoration: none;
   }
   .header {
     text-align: center;
-    border-bottom: 1.5px solid #0f172a;
-    padding-bottom: 5px;
-    margin-bottom: 7px;
+    border-bottom: 1.5px solid #1d4472;
+    padding-bottom: 7px;
+    margin-bottom: 9px;
   }
   .name {
     font-size: 19pt;
-    font-weight: 800;
-    letter-spacing: 1.8px;
+    font-weight: 700;
+    letter-spacing: 3.5px;
     color: #0f172a;
     text-transform: uppercase;
     margin-bottom: 2px;
   }
   .title {
-    font-size: 9.8pt;
+    font-size: 9.6pt;
     font-weight: 700;
-    color: #0284c7;
-    letter-spacing: 0.5px;
+    color: #1d4472;
     margin-bottom: 4px;
-    text-transform: uppercase;
   }
   .contacts {
-    font-size: 8.2pt;
+    font-size: 8.3pt;
     color: #475569;
     display: flex;
     justify-content: center;
+    align-items: center;
     gap: 8px;
     flex-wrap: wrap;
   }
-  .contacts span {
-    display: inline-flex;
-    align-items: center;
+  .contacts + .contacts {
+    margin-top: 2px;
+  }
+  .contacts .sep {
+    color: #94a3b8;
   }
   .contacts a {
-    color: #334155;
+    color: #1d4472;
     font-weight: 600;
   }
   .section {
-    margin-bottom: 6px;
+    margin-bottom: 8px;
+  }
+  .section:last-child {
+    margin-bottom: 0;
   }
   .section-title {
-    font-size: 8.8pt;
-    font-weight: 800;
+    font-size: 8.7pt;
+    font-weight: 700;
     text-transform: uppercase;
-    color: #0f172a;
-    letter-spacing: 0.8px;
+    color: #1d4472;
+    letter-spacing: 1.4px;
     border-bottom: 1px solid #cbd5e1;
     padding-bottom: 2px;
-    margin-bottom: 3.5px;
+    margin-bottom: 5px;
   }
   .summary-text {
-    font-size: 8.3pt;
-    color: #334155;
-    text-align: justify;
-    line-height: 1.3;
+    font-size: 8.45pt;
+    color: #1e293b;
+    line-height: 1.36;
   }
-  .skills-list {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-  .skill-row {
-    font-size: 8.1pt;
-    line-height: 1.25;
-    color: #334155;
-  }
-  .skill-label {
-    font-weight: 700;
+  .summary-text strong {
     color: #0f172a;
+    font-weight: 700;
   }
   .entry {
-    margin-bottom: 4.5px;
+    margin-bottom: 6px;
   }
   .entry:last-child {
     margin-bottom: 0;
@@ -110,35 +103,69 @@ html_content = """<!DOCTYPE html>
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    font-size: 8.6pt;
-    font-weight: 700;
+    gap: 12px;
+    font-size: 8.7pt;
     color: #0f172a;
+    margin-bottom: 1.5px;
   }
   .entry-title {
     font-weight: 700;
   }
-  .entry-role {
+  .entry-title .muted {
+    font-weight: 500;
+    color: #64748b;
+  }
+  .entry-title a {
+    color: #1d4472;
     font-weight: 600;
-    color: #0284c7;
-    font-size: 8.1pt;
   }
   .entry-dates {
-    font-size: 8.1pt;
+    font-size: 8.2pt;
     color: #64748b;
-    font-weight: 600;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .subline {
+    font-size: 8.3pt;
+    color: #1e293b;
+    margin-top: 3px;
+    margin-bottom: 3px;
+  }
+  .subline strong {
+    color: #0f172a;
+    font-weight: 700;
   }
   ul.bullets {
     margin-top: 1.5px;
-    padding-left: 14px;
+    padding-left: 15px;
   }
   ul.bullets li {
-    font-size: 8.1pt;
-    color: #334155;
-    margin-bottom: 1.2px;
-    line-height: 1.25;
+    font-size: 8.3pt;
+    color: #1e293b;
+    margin-bottom: 2px;
+    line-height: 1.32;
+  }
+  ul.bullets li:last-child {
+    margin-bottom: 0;
   }
   ul.bullets li strong {
     color: #0f172a;
+    font-weight: 700;
+  }
+  .skills-table {
+    display: grid;
+    grid-template-columns: 112px 1fr;
+    row-gap: 3px;
+    column-gap: 10px;
+    font-size: 8.25pt;
+    line-height: 1.3;
+  }
+  .skill-label {
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .skill-value {
+    color: #1e293b;
   }
 </style>
 </head>
@@ -146,131 +173,126 @@ html_content = """<!DOCTYPE html>
 
 <div class="header">
   <div class="name">Daniel Dayan</div>
-  <div class="title">Junior SOC Analyst &amp; Junior Penetration Tester</div>
-  <div class="contacts" style="margin-bottom:3px;">
-    <span>Central Israel &middot; Available immediately &middot; Hebrew &amp; English</span>
+  <div class="title">Junior SOC Analyst &nbsp;|&nbsp; Junior Penetration Tester</div>
+  <div class="contacts">
+    <span>Bnei Brak, Israel</span>
+    <span class="sep">|</span>
+    <span>Born 2003</span>
+    <span class="sep">|</span>
+    <a href="tel:+972549120911">054-912-0911</a>
+    <span class="sep">|</span>
+    <a href="mailto:danieldayan2512@gmail.com">danieldayan2512@gmail.com</a>
   </div>
   <div class="contacts">
-    <span>054-912-0911</span>
-    <span>&bull;</span>
-    <span><a href="mailto:danieldayan2512@gmail.com">danieldayan2512@gmail.com</a></span>
-    <span>&bull;</span>
-    <span><a href="https://linkedin.com/in/daniel-dayan-a66322352" target="_blank">LinkedIn</a></span>
-    <span>&bull;</span>
-    <span><a href="https://github.com/0xdnd" target="_blank">GitHub (@0xdnd)</a></span>
-    <span>&bull;</span>
-    <span><a href="https://ctftracker.com" target="_blank">ctftracker.com</a></span>
-    <span>&bull;</span>
-    <span><a href="https://0xdnd.github.io" target="_blank">Portfolio (0xdnd.github.io)</a></span>
+    <a href="https://www.linkedin.com/in/daniel-dayan-a66322352/" target="_blank">LinkedIn</a>
+    <span class="sep">|</span>
+    <a href="https://github.com/0xdnd" target="_blank">GitHub</a>
+    <span class="sep">|</span>
+    <a href="https://ctftracker.com/" target="_blank">ctftracker.com</a>
   </div>
 </div>
 
 <div class="section">
-  <div class="section-title">Profile</div>
+  <div class="section-title">Professional Summary</div>
   <p class="summary-text">
-    Junior SOC analyst and junior penetration tester. Graduate of the <strong>Cyber Security Implementer Program at ITQ College (650 hours, Cisco and Fortinet specialization)</strong>, where I trained on SIEM/SOC tooling (IBM QRadar SIEM, Splunk SOAR), Cisco and Fortinet. In my own Active Directory lab I practise attack paths such as Kerberoasting and BloodHound recon, and I have rooted <strong>50+ machines across Hack The Box, TryHackMe and picoCTF</strong>. Creator of <strong>ZeroBox (ctftracker.com)</strong>, an open-source pentest workspace with 4,000+ visitors. 3 years as an IDF Service Coordinator working under strict SLAs in SAP ERP and CRM ticketing systems.
+    Junior cybersecurity practitioner with hands-on offensive and defensive lab experience. Rooted <strong>60+ CTF machines</strong>
+    and completed <strong>32 HTB Academy modules</strong>. Graduate of ITQ&apos;s <strong>650-hour Cyber Security Implementer program</strong> (Cisco, FortiGate NGFW, Windows Server, IBM QRadar SIEM, Splunk SOAR). Independently engineered and launched <strong>ZeroBox</strong> (ctftracker.com), a penetration testing workspace that has reached <strong>20,000+ visitors</strong>. Three years of IDF service as a Staff Sergeant, handling confidential cases under daily SLAs. Currently preparing for the <strong>HTB CPTS and CWES</strong> certifications.
   </p>
 </div>
 
 <div class="section">
-  <div class="section-title">Technical Proficiencies</div>
-  <div class="skills-list">
-    <div class="skill-row"><span class="skill-label">Defensive Security &amp; SOC:</span> IBM QRadar SIEM, WinCollect Agent, Splunk SOAR, FortiGate NGFW, Antivirus &amp; Web Filtering, Windows Audit Policies, Syslog Forwarding, Alert Triage &amp; Containment, Wireshark, MITRE ATT&amp;CK Mapping.</div>
-    <div class="skill-row"><span class="skill-label">Networking &amp; Systems:</span> Cisco IOS XE (VLANs, 802.1Q, OSPF, RIPv2, HSRP, GRE &amp; IPsec VPNs, ACLs, NAT, Port Security), Windows Server 2022 (AD / GPO), DNS / DHCP, LPI Linux Essentials, Kali &amp; Ubuntu (tcpdump, SSH, Netplan), VMware.</div>
-    <div class="skill-row"><span class="skill-label">Offensive Security &amp; Pentesting:</span> Nmap, Burp Suite, OWASP ZAP, OWASP Top 10, ffuf, SQLMap, Metasploit, Hydra, Hashcat, Privilege Escalation, Kerberoasting, BloodHound, CVSS v3.1.</div>
-    <div class="skill-row"><span class="skill-label">Scripting &amp; Operations:</span> React, TypeScript, Python, Bash, PowerShell, SQL, Git, SAP ERP Workflows, CRM Ticket Triage.</div>
-  </div>
-</div>
-
-<div class="section">
-  <div class="section-title">Projects &amp; Homelab</div>
+  <div class="section-title">Projects</div>
 
   <div class="entry">
     <div class="entry-header">
-      <span class="entry-title"><a href="https://ctftracker.com" target="_blank">ZeroBox (ctftracker.com)</a> &mdash; CTF Tracker &amp; Penetration Testing Workspace</span>
-      <span class="entry-dates">Open Source</span>
+      <span class="entry-title">ZeroBox &ndash; CTF Tracker and Penetration Testing Workspace <span class="muted">|</span> <a href="https://ctftracker.com/" target="_blank">ctftracker.com</a></span>
+      <span class="entry-dates">2026 &ndash; Present</span>
     </div>
-    <div class="entry-role">Creator | 4,000+ visitors | <a href="https://github.com/0xdnd/ctf-tracker" target="_blank">github.com/0xdnd/ctf-tracker</a></div>
     <ul class="bullets">
-      <li>Offline-first workspace in React and TypeScript, shipped as a web app and a Tauri desktop app: a <strong>1,000+ machine catalog</strong>, <strong>131 reverse shell templates</strong> and an 8-phase methodology.</li>
-      <li>Multi-host Nmap XML importer with one-click attack graphs, a masked credential and hash vault, and a CVSS v3.1 Markdown report generator.</li>
-      <li>Timed exam simulator (OSCP, CRTO, OSEP, CRTP) with ZIP submission export. Runs fully offline with no accounts and no cloud telemetry; data stays in the browser (IndexedDB / LocalStorage).</li>
+      <li>Engineered and launched an offline-first penetration testing workspace (web app and Tauri desktop app) in <strong>React</strong> and <strong>TypeScript</strong>, reaching <strong>20,000+ visitors</strong> since launch, with <strong>69 GitHub stars</strong> and 6 forks.</li>
+      <li>Built a multi-host <strong>Nmap XML</strong> importer with one-click attack graph generation, eliminating manual transcription of hosts, ports and services during reconnaissance.</li>
+      <li>Developed a masked credential and hash vault, a <strong>CVSS v3.1</strong> Markdown report generator, and a timed exam simulator for OSCP, CPTS, CRTO, OSEP, CRTP, PNPT and OSWE with one-click ZIP submission export.</li>
+      <li>Curated a catalog of <strong>2,186</strong> Hack The Box, TryHackMe, Proving Grounds and VulnHub machines, 131 reverse shell templates and an 8-phase testing methodology.</li>
     </ul>
   </div>
 
   <div class="entry">
     <div class="entry-header">
-      <span class="entry-title">Active Directory Homelab</span>
-      <span class="entry-dates">Personal Lab</span>
+      <span class="entry-title">Hack The Box &amp; CTFs &ndash; Labs and Academy</span>
+      <span class="entry-dates">2025 &ndash; Present</span>
     </div>
     <ul class="bullets">
-      <li>Built an Active Directory domain with <strong>two domain-joined Windows machines</strong>, plus a <strong>Linux VPN server</strong> for remote access to the lab.</li>
-      <li>Practise AD attack paths end to end, including <strong>Kerberoasting</strong> and <strong>BloodHound recon</strong>.</li>
+      <li>Rooted <strong>60+ machines</strong> across Hack The Box, TryHackMe and picoCTF, including 2 active Hack The Box machines, working each one end to end: reconnaissance, initial access, privilege escalation and full system compromise.</li>
+      <li>Completed <strong>32 Academy modules</strong> (262 targets, Top 5%) and the Cracking into Hack The Box path, covering footprinting, shells and payloads, file transfers, password attacks, vulnerability assessment and reporting.</li>
+      <li>Exploited <strong>OWASP Top 10</strong> vulnerabilities, including SQLi, XSS, command injection, insecure file upload, LFI/RFI, SSRF, SSTI, XXE, IDOR and broken authentication, using Burp Suite, ffuf, SQLMap and Metasploit.</li>
     </ul>
   </div>
 </div>
 
 <div class="section">
-  <div class="section-title">Training &amp; Offensive Practice</div>
+  <div class="section-title">Training and Education</div>
 
   <div class="entry">
     <div class="entry-header">
-      <span class="entry-title">Cyber Security Implementer Program, ITQ College</span>
+      <span class="entry-title">Cyber Security Implementer Program, ITQ <span class="muted">| 650 hours, Cisco and Fortinet track</span></span>
       <span class="entry-dates">2024 &ndash; 2025</span>
     </div>
-    <div class="entry-role">650 hours | Cisco &amp; Fortinet Specialization | Completed alongside the final year of IDF service (IDF-funded civilian program)</div>
     <ul class="bullets">
-      <li><strong>Cisco IOS XE</strong> routers &amp; switches: VLANs and 802.1Q trunking, inter-VLAN routing, DHCP, OSPF, RIPv2, HSRP, ACLs, port security, NAT, and GRE and IPsec VPN tunnels.</li>
-      <li><strong>FortiGate NGFW</strong>: configured for a simulated two-site enterprise network (Israel and USA): firewall policies, Virtual IPs (static NAT), antivirus and web filtering profiles, and a site-to-site IPsec VPN.</li>
-      <li><strong>Windows Server 2022 &amp; Linux</strong>: Active Directory, Group Policy (GPO), NTFS permissions, DHCP with MAC filtering; studied LPI Linux Essentials and administered Kali and Ubuntu.</li>
-      <li><strong>IBM QRadar SIEM &amp; Splunk SOAR</strong>: configured QRadar SIEM with the WinCollect agent, Windows audit policies, and syslog forwarding through the FortiGate, and set up Splunk SOAR.</li>
+      <li><strong>Networking:</strong> Configured and hardened Cisco IOS XE routers and switches: VLANs and 802.1Q trunking, inter-VLAN routing, OSPF, RIPv2, HSRP, DHCP, NAT, ACLs, port security, and GRE and IPsec VPN tunnels.</li>
+      <li><strong>Firewalls:</strong> Deployed FortiGate NGFW across a simulated two-site network (Israel and USA): firewall policies, Virtual IPs (static NAT), antivirus and web filtering profiles, and a site-to-site IPsec VPN.</li>
+      <li><strong>Systems:</strong> Administered and hardened Windows Server 2022 (Active Directory, Group Policy, NTFS permissions, disk quotas, DHCP with MAC filtering) and Linux (Kali, Ubuntu: Netplan, SSH, SCP, tcpdump).</li>
+      <li><strong>SIEM and SOAR:</strong> Deployed IBM QRadar SIEM with WinCollect agents, Windows audit policies and syslog forwarding through the FortiGate; set up Splunk SOAR.</li>
     </ul>
+    <div class="subline"><strong>Certifications in progress:</strong> HTB Certified Penetration Testing Specialist (CPTS), HTB Certified Web Exploitation Specialist (CWES)</div>
   </div>
 
   <div class="entry">
     <div class="entry-header">
-      <span class="entry-title">CTFs &amp; Hack The Box Academy</span>
-      <span class="entry-dates">Ongoing</span>
+      <span class="entry-title">High School Diploma, Computer Science Major <span class="muted">| 10 units</span></span>
+      <span class="entry-dates">2020 &ndash; 2022</span>
     </div>
-    <ul class="bullets">
-      <li><strong>50+ machines rooted</strong> across Hack The Box, TryHackMe and picoCTF, including <strong>2 active-season HTB machines</strong> (Reactor &amp; Kobold); <strong>30 HTB Academy modules</strong> completed (AD, web exploitation &amp; post-exploitation).</li>
-      <li><strong>TwoMillion</strong> (HTB): API enumeration, admin via API, command injection in the VPN generator, CVE-2023-0386 OverlayFS kernel privesc. <strong>Blue</strong> (HTB): MS17-010 EternalBlue, SMBv1 (srv.sys) RCE to SYSTEM.</li>
-      <li><strong>Cap</strong> (HTB): IDOR on PCAP export, plaintext credential sniffing, Python cap_setuid privesc. <strong>Support</strong> (TryHackMe): web app pentest from vulnerability discovery to remote code execution.</li>
-      <li>Currently learning: HTB Academy CPTS and CWES paths.</li>
-    </ul>
   </div>
 </div>
 
 <div class="section">
   <div class="section-title">Military Service</div>
+
   <div class="entry">
     <div class="entry-header">
-      <span class="entry-title">Service Coordinator, Soldier Benefits &mdash; Israel Defense Forces (IDF)</span>
-      <span class="entry-dates">2022 &ndash; 2025 (3 Years)</span>
+      <span class="entry-title">Service Coordinator, Soldier Benefits, Israel Defense Forces <span class="muted">| Discharged as Staff Sergeant</span></span>
+      <span class="entry-dates">2022 &ndash; 2025</span>
     </div>
     <ul class="bullets">
-      <li>Investigated and resolved hundreds of sensitive soldier entitlement cases in SAP, maintaining strict data confidentiality and high accuracy under daily SLAs.</li>
-      <li>Prioritized and tracked complex escalations through CRM and ticketing workflows, writing clear case notes that sped up coordination between soldiers, commanders and external agencies.</li>
+      <li>Investigated and resolved hundreds of confidential soldier entitlement cases in <strong>SAP</strong>, meeting daily SLAs with high accuracy.</li>
+      <li>Triaged, prioritized and tracked complex escalations to resolution through <strong>CRM and ticketing</strong> workflows.</li>
     </ul>
   </div>
 </div>
 
 <div class="section">
-  <div class="section-title">Education</div>
-  <div class="entry">
-    <div class="entry-header">
-      <span class="entry-title">High School Diploma, Computer Science Major (10 Units)</span>
-      <span class="entry-dates">2020 &ndash; 2022</span>
-    </div>
-    <p class="summary-text" style="margin-top:1.5px; font-size:8.1pt;">
-      Final graduation project: native Android app in Java for real-time cryptocurrency prices and currency conversion (USD/EUR/ILS); web development with HTML and CSS.
-    </p>
+  <div class="section-title">Technical Skills</div>
+  <div class="skills-table">
+    <div class="skill-label">Security operations</div>
+    <div class="skill-value">IBM QRadar SIEM, WinCollect, Splunk SOAR, Windows Event Logs and audit policy, Syslog, log analysis, Cyber Kill Chain</div>
+    <div class="skill-label">Offensive security</div>
+    <div class="skill-value">Web application testing (OWASP Top 10), privilege escalation, password attacks, reconnaissance and OSINT, vulnerability assessment, CVSS v3.1</div>
+    <div class="skill-label">Security tools</div>
+    <div class="skill-value">Nmap, Burp Suite, OWASP ZAP, ffuf, SQLMap, Metasploit, Hydra, Hashcat, Wireshark, tcpdump</div>
+    <div class="skill-label">Networking</div>
+    <div class="skill-value">TCP/IP, OSI model, DNS, DHCP, HTTP/HTTPS, SMB, SSH, VLANs (802.1Q), OSPF, HSRP, NAT, ACLs, IPsec and GRE VPNs, Cisco IOS XE, FortiGate NGFW</div>
+    <div class="skill-label">Systems</div>
+    <div class="skill-value">Windows Server 2022 (Active Directory, GPO), Linux (Kali, Ubuntu), VMware</div>
+    <div class="skill-label">Development</div>
+    <div class="skill-value">TypeScript, React, JavaScript, SQL, Bash, Git, Python (basic)</div>
+    <div class="skill-label">Languages</div>
+    <div class="skill-value">Hebrew (native), English (professional working proficiency)</div>
   </div>
 </div>
 
 </body>
 </html>
 """
+
 
 async def generate():
     async with async_playwright() as p:
@@ -280,14 +302,14 @@ async def generate():
         pdf_bytes = await page.pdf(
             format='A4',
             print_background=True,
-            margin={'top': '8mm', 'bottom': '8mm', 'left': '12mm', 'right': '12mm'}
+            margin={'top': '9mm', 'bottom': '9mm', 'left': '13mm', 'right': '13mm'}
         )
         with open('resume.pdf', 'wb') as f:
             f.write(pdf_bytes)
         await browser.close()
 
+
 asyncio.run(generate())
 
 reader = pypdf.PdfReader('resume.pdf')
 print(f'NEW RESUME COMPILED! Total pages: {len(reader.pages)}')
-

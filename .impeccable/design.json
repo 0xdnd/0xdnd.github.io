@@ -1,0 +1,848 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-27T11:52:42Z",
+  "title": "Design System: Daniel Dayan (0xdnd) Cybersecurity Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "cobalt-accent": {
+        "role": "primary",
+        "displayName": "Cobalt Accent",
+        "canonical": "#1d4472",
+        "tonalRamp": [
+          "oklch(17% 0.04 252)",
+          "oklch(24% 0.065 252)",
+          "oklch(32% 0.095 252)",
+          "oklch(40% 0.105 252)",
+          "oklch(54% 0.095 252)",
+          "oklch(70% 0.075 252)",
+          "oklch(85% 0.04 252)",
+          "oklch(95% 0.015 252)"
+        ]
+      },
+      "cobalt-deep": {
+        "role": "primary",
+        "displayName": "Deep Cobalt",
+        "canonical": "#102b4d",
+        "tonalRamp": [
+          "oklch(15% 0.04 252)",
+          "oklch(22% 0.065 252)",
+          "oklch(29% 0.088 252)",
+          "oklch(38% 0.098 252)",
+          "oklch(52% 0.088 252)",
+          "oklch(68% 0.07 252)",
+          "oklch(84% 0.04 252)",
+          "oklch(95% 0.015 252)"
+        ]
+      },
+      "cobalt-wash": {
+        "role": "primary",
+        "displayName": "Cobalt Wash",
+        "canonical": "#e6eef8",
+        "tonalRamp": [
+          "oklch(17% 0.02 250)",
+          "oklch(26% 0.03 250)",
+          "oklch(38% 0.04 250)",
+          "oklch(52% 0.04 250)",
+          "oklch(68% 0.035 250)",
+          "oklch(82% 0.03 250)",
+          "oklch(91% 0.02 250)",
+          "oklch(96% 0.01 250)"
+        ]
+      },
+      "dark-accent": {
+        "role": "primary",
+        "displayName": "Ice Blue Accent",
+        "canonical": "#8db4e2",
+        "tonalRamp": [
+          "oklch(17% 0.03 250)",
+          "oklch(27% 0.05 250)",
+          "oklch(40% 0.07 250)",
+          "oklch(55% 0.08 250)",
+          "oklch(68% 0.08 250)",
+          "oklch(78% 0.07 250)",
+          "oklch(88% 0.04 250)",
+          "oklch(96% 0.015 250)"
+        ]
+      },
+      "dark-accent-strong": {
+        "role": "primary",
+        "displayName": "Ice Blue Strong",
+        "canonical": "#bdd6f5",
+        "tonalRamp": [
+          "oklch(18% 0.03 250)",
+          "oklch(29% 0.05 250)",
+          "oklch(43% 0.06 250)",
+          "oklch(58% 0.07 250)",
+          "oklch(72% 0.06 250)",
+          "oklch(83% 0.05 250)",
+          "oklch(91% 0.03 250)",
+          "oklch(96% 0.01 250)"
+        ]
+      },
+      "dark-accent-soft": {
+        "role": "primary",
+        "displayName": "Midnight Cobalt Wash",
+        "canonical": "#132a47",
+        "tonalRamp": [
+          "oklch(15% 0.03 250)",
+          "oklch(22% 0.05 250)",
+          "oklch(30% 0.06 250)",
+          "oklch(42% 0.06 250)",
+          "oklch(56% 0.05 250)",
+          "oklch(72% 0.04 250)",
+          "oklch(85% 0.025 250)",
+          "oklch(95% 0.01 250)"
+        ]
+      },
+      "dark-ok-ink": {
+        "role": "primary",
+        "displayName": "Dark Verified Ice Blue",
+        "canonical": "#9cc2ed",
+        "tonalRamp": [
+          "oklch(18% 0.03 250)",
+          "oklch(28% 0.05 250)",
+          "oklch(41% 0.07 250)",
+          "oklch(56% 0.08 250)",
+          "oklch(70% 0.08 250)",
+          "oklch(80% 0.07 250)",
+          "oklch(89% 0.04 250)",
+          "oklch(96% 0.015 250)"
+        ]
+      },
+      "status-warn-bg": {
+        "role": "secondary",
+        "displayName": "Caution Amber Wash",
+        "canonical": "#fef3c7",
+        "tonalRamp": [
+          "oklch(20% 0.03 88)",
+          "oklch(32% 0.05 88)",
+          "oklch(45% 0.07 88)",
+          "oklch(60% 0.09 88)",
+          "oklch(74% 0.09 88)",
+          "oklch(86% 0.08 88)",
+          "oklch(94% 0.06 88)",
+          "oklch(97% 0.02 88)"
+        ]
+      },
+      "status-warn-ink": {
+        "role": "secondary",
+        "displayName": "Caution Amber Ink",
+        "canonical": "#78350f",
+        "tonalRamp": [
+          "oklch(19% 0.05 55)",
+          "oklch(28% 0.08 55)",
+          "oklch(38% 0.10 55)",
+          "oklch(49% 0.11 55)",
+          "oklch(62% 0.10 55)",
+          "oklch(76% 0.08 55)",
+          "oklch(88% 0.04 55)",
+          "oklch(95% 0.015 55)"
+        ]
+      },
+      "status-danger": {
+        "role": "secondary",
+        "displayName": "Alert Crimson",
+        "canonical": "#b91c1c",
+        "tonalRamp": [
+          "oklch(19% 0.06 27)",
+          "oklch(29% 0.11 27)",
+          "oklch(40% 0.16 27)",
+          "oklch(50% 0.19 27)",
+          "oklch(61% 0.17 27)",
+          "oklch(74% 0.12 27)",
+          "oklch(87% 0.06 27)",
+          "oklch(95% 0.02 27)"
+        ]
+      },
+      "dark-warn-bg": {
+        "role": "secondary",
+        "displayName": "Dark Caution Amber",
+        "canonical": "#362709",
+        "tonalRamp": [
+          "oklch(16% 0.03 75)",
+          "oklch(24% 0.05 75)",
+          "oklch(34% 0.06 75)",
+          "oklch(46% 0.06 75)",
+          "oklch(60% 0.05 75)",
+          "oklch(74% 0.04 75)",
+          "oklch(87% 0.025 75)",
+          "oklch(95% 0.01 75)"
+        ]
+      },
+      "dark-warn-ink": {
+        "role": "secondary",
+        "displayName": "Dark Caution Gold",
+        "canonical": "#fcd34d",
+        "tonalRamp": [
+          "oklch(20% 0.04 86)",
+          "oklch(32% 0.08 86)",
+          "oklch(46% 0.11 86)",
+          "oklch(62% 0.13 86)",
+          "oklch(76% 0.14 86)",
+          "oklch(86% 0.12 86)",
+          "oklch(92% 0.07 86)",
+          "oklch(96% 0.02 86)"
+        ]
+      },
+      "dark-danger": {
+        "role": "secondary",
+        "displayName": "Dark Alert Rose",
+        "canonical": "#fca5a5",
+        "tonalRamp": [
+          "oklch(20% 0.04 20)",
+          "oklch(32% 0.08 20)",
+          "oklch(46% 0.11 20)",
+          "oklch(60% 0.12 20)",
+          "oklch(73% 0.12 20)",
+          "oklch(82% 0.10 20)",
+          "oklch(90% 0.05 20)",
+          "oklch(96% 0.02 20)"
+        ]
+      },
+      "canvas-white": {
+        "role": "neutral",
+        "displayName": "Pure Paper",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(16% 0.004 250)",
+          "oklch(28% 0.004 250)",
+          "oklch(42% 0.004 250)",
+          "oklch(56% 0.003 250)",
+          "oklch(70% 0.003 250)",
+          "oklch(84% 0.002 250)",
+          "oklch(94% 0.001 250)",
+          "oklch(99% 0 0)"
+        ]
+      },
+      "canvas-tint": {
+        "role": "neutral",
+        "displayName": "Cool Slate Paper",
+        "canonical": "#f4f6fa",
+        "tonalRamp": [
+          "oklch(16% 0.01 250)",
+          "oklch(28% 0.01 250)",
+          "oklch(42% 0.01 250)",
+          "oklch(56% 0.01 250)",
+          "oklch(70% 0.008 250)",
+          "oklch(84% 0.006 250)",
+          "oklch(93% 0.006 250)",
+          "oklch(97% 0.005 250)"
+        ]
+      },
+      "surface-wash": {
+        "role": "neutral",
+        "displayName": "Steel Wash Surface",
+        "canonical": "#edf2f8",
+        "tonalRamp": [
+          "oklch(16% 0.012 250)",
+          "oklch(28% 0.015 250)",
+          "oklch(42% 0.015 250)",
+          "oklch(56% 0.014 250)",
+          "oklch(70% 0.012 250)",
+          "oklch(84% 0.01 250)",
+          "oklch(92% 0.01 250)",
+          "oklch(96% 0.008 250)"
+        ]
+      },
+      "nav-frosted-light": {
+        "role": "neutral",
+        "displayName": "Frosted Paper Glass",
+        "canonical": "rgba(255, 255, 255, 0.9)",
+        "tonalRamp": [
+          "oklch(16% 0.004 250)",
+          "oklch(28% 0.004 250)",
+          "oklch(42% 0.004 250)",
+          "oklch(56% 0.003 250)",
+          "oklch(70% 0.003 250)",
+          "oklch(84% 0.002 250)",
+          "oklch(94% 0.001 250)",
+          "oklch(99% 0 0)"
+        ]
+      },
+      "ink-navy": {
+        "role": "neutral",
+        "displayName": "Deep Navy Ink",
+        "canonical": "#132844",
+        "tonalRamp": [
+          "oklch(16% 0.038 254)",
+          "oklch(26% 0.052 254)",
+          "oklch(35% 0.052 254)",
+          "oklch(47% 0.048 254)",
+          "oklch(61% 0.038 254)",
+          "oklch(75% 0.028 254)",
+          "oklch(87% 0.018 254)",
+          "oklch(96% 0.008 254)"
+        ]
+      },
+      "ink-slate": {
+        "role": "neutral",
+        "displayName": "Slate Navy Prose",
+        "canonical": "#364c6b",
+        "tonalRamp": [
+          "oklch(17% 0.03 255)",
+          "oklch(27% 0.045 255)",
+          "oklch(39% 0.05 255)",
+          "oklch(50% 0.045 255)",
+          "oklch(63% 0.038 255)",
+          "oklch(76% 0.028 255)",
+          "oklch(88% 0.016 255)",
+          "oklch(96% 0.007 255)"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Muted Steel Ink",
+        "canonical": "#4b6180",
+        "tonalRamp": [
+          "oklch(17% 0.025 255)",
+          "oklch(28% 0.038 255)",
+          "oklch(40% 0.045 255)",
+          "oklch(49% 0.045 255)",
+          "oklch(63% 0.038 255)",
+          "oklch(77% 0.028 255)",
+          "oklch(88% 0.016 255)",
+          "oklch(96% 0.007 255)"
+        ]
+      },
+      "hairline-mist": {
+        "role": "neutral",
+        "displayName": "Hairline Mist",
+        "canonical": "#d6e0ec",
+        "tonalRamp": [
+          "oklch(17% 0.015 250)",
+          "oklch(28% 0.02 250)",
+          "oklch(41% 0.022 250)",
+          "oklch(55% 0.022 250)",
+          "oklch(69% 0.02 250)",
+          "oklch(82% 0.018 250)",
+          "oklch(90% 0.016 250)",
+          "oklch(96% 0.008 250)"
+        ]
+      },
+      "hairline-steel": {
+        "role": "neutral",
+        "displayName": "Hairline Steel",
+        "canonical": "#9cb0c9",
+        "tonalRamp": [
+          "oklch(17% 0.02 252)",
+          "oklch(28% 0.03 252)",
+          "oklch(41% 0.035 252)",
+          "oklch(55% 0.035 252)",
+          "oklch(68% 0.032 252)",
+          "oklch(76% 0.03 252)",
+          "oklch(88% 0.018 252)",
+          "oklch(95% 0.008 252)"
+        ]
+      },
+      "navy-panel": {
+        "role": "neutral",
+        "displayName": "Persistent Navy Panel",
+        "canonical": "#0a192f",
+        "tonalRamp": [
+          "oklch(15% 0.035 255)",
+          "oklch(22% 0.05 255)",
+          "oklch(32% 0.055 255)",
+          "oklch(45% 0.05 255)",
+          "oklch(59% 0.04 255)",
+          "oklch(73% 0.03 255)",
+          "oklch(86% 0.018 255)",
+          "oklch(95% 0.008 255)"
+        ]
+      },
+      "navy-panel-elevated": {
+        "role": "neutral",
+        "displayName": "Navy Panel Elevated",
+        "canonical": "#112542",
+        "tonalRamp": [
+          "oklch(16% 0.04 255)",
+          "oklch(26% 0.055 255)",
+          "oklch(36% 0.055 255)",
+          "oklch(48% 0.05 255)",
+          "oklch(62% 0.04 255)",
+          "oklch(75% 0.03 255)",
+          "oklch(87% 0.018 255)",
+          "oklch(95% 0.008 255)"
+        ]
+      },
+      "navy-panel-border": {
+        "role": "neutral",
+        "displayName": "Navy Panel Hairline",
+        "canonical": "#213a5e",
+        "tonalRamp": [
+          "oklch(17% 0.04 255)",
+          "oklch(27% 0.055 255)",
+          "oklch(36% 0.06 255)",
+          "oklch(48% 0.055 255)",
+          "oklch(62% 0.045 255)",
+          "oklch(75% 0.032 255)",
+          "oklch(87% 0.018 255)",
+          "oklch(95% 0.008 255)"
+        ]
+      },
+      "navy-panel-ink": {
+        "role": "neutral",
+        "displayName": "Panel Ice White",
+        "canonical": "#f1f5fb",
+        "tonalRamp": [
+          "oklch(16% 0.01 255)",
+          "oklch(28% 0.012 255)",
+          "oklch(42% 0.012 255)",
+          "oklch(56% 0.012 255)",
+          "oklch(70% 0.01 255)",
+          "oklch(84% 0.008 255)",
+          "oklch(92% 0.008 255)",
+          "oklch(96% 0.006 255)"
+        ]
+      },
+      "navy-panel-soft": {
+        "role": "neutral",
+        "displayName": "Panel Frost Soft",
+        "canonical": "#c5d4e8",
+        "tonalRamp": [
+          "oklch(17% 0.02 252)",
+          "oklch(28% 0.028 252)",
+          "oklch(41% 0.03 252)",
+          "oklch(55% 0.03 252)",
+          "oklch(69% 0.028 252)",
+          "oklch(81% 0.026 252)",
+          "oklch(89% 0.018 252)",
+          "oklch(96% 0.008 252)"
+        ]
+      },
+      "navy-panel-muted": {
+        "role": "neutral",
+        "displayName": "Panel Frost Muted",
+        "canonical": "#93accb",
+        "tonalRamp": [
+          "oklch(17% 0.025 252)",
+          "oklch(28% 0.035 252)",
+          "oklch(41% 0.04 252)",
+          "oklch(55% 0.042 252)",
+          "oklch(68% 0.04 252)",
+          "oklch(75% 0.038 252)",
+          "oklch(87% 0.02 252)",
+          "oklch(95% 0.008 252)"
+        ]
+      },
+      "terminal-abyss": {
+        "role": "neutral",
+        "displayName": "Terminal Abyss",
+        "canonical": "#071324",
+        "tonalRamp": [
+          "oklch(15% 0.03 255)",
+          "oklch(23% 0.045 255)",
+          "oklch(34% 0.05 255)",
+          "oklch(47% 0.045 255)",
+          "oklch(61% 0.038 255)",
+          "oklch(75% 0.028 255)",
+          "oklch(87% 0.016 255)",
+          "oklch(95% 0.007 255)"
+        ]
+      },
+      "terminal-header": {
+        "role": "neutral",
+        "displayName": "Terminal Header Navy",
+        "canonical": "#0c1d36",
+        "tonalRamp": [
+          "oklch(16% 0.035 255)",
+          "oklch(24% 0.05 255)",
+          "oklch(34% 0.055 255)",
+          "oklch(47% 0.05 255)",
+          "oklch(61% 0.04 255)",
+          "oklch(75% 0.03 255)",
+          "oklch(87% 0.018 255)",
+          "oklch(95% 0.008 255)"
+        ]
+      },
+      "terminal-border": {
+        "role": "neutral",
+        "displayName": "Terminal Rule Navy",
+        "canonical": "#1f3657",
+        "tonalRamp": [
+          "oklch(17% 0.038 255)",
+          "oklch(26% 0.05 255)",
+          "oklch(35% 0.055 255)",
+          "oklch(47% 0.05 255)",
+          "oklch(61% 0.042 255)",
+          "oklch(75% 0.03 255)",
+          "oklch(87% 0.018 255)",
+          "oklch(95% 0.008 255)"
+        ]
+      },
+      "topo-canvas": {
+        "role": "neutral",
+        "displayName": "Topology Canvas Light",
+        "canonical": "#f6f8fb",
+        "tonalRamp": [
+          "oklch(16% 0.008 250)",
+          "oklch(28% 0.01 250)",
+          "oklch(42% 0.01 250)",
+          "oklch(56% 0.01 250)",
+          "oklch(70% 0.008 250)",
+          "oklch(84% 0.006 250)",
+          "oklch(93% 0.005 250)",
+          "oklch(97% 0.004 250)"
+        ]
+      },
+      "topo-node-active": {
+        "role": "neutral",
+        "displayName": "Topology Node Active",
+        "canonical": "#e8f0fa",
+        "tonalRamp": [
+          "oklch(17% 0.02 250)",
+          "oklch(27% 0.03 250)",
+          "oklch(40% 0.04 250)",
+          "oklch(54% 0.04 250)",
+          "oklch(68% 0.035 250)",
+          "oklch(82% 0.03 250)",
+          "oklch(91% 0.022 250)",
+          "oklch(96% 0.01 250)"
+        ]
+      },
+      "topo-wire": {
+        "role": "neutral",
+        "displayName": "Topology Neutral Wire",
+        "canonical": "#8ca0b8",
+        "tonalRamp": [
+          "oklch(17% 0.02 252)",
+          "oklch(28% 0.028 252)",
+          "oklch(41% 0.035 252)",
+          "oklch(55% 0.035 252)",
+          "oklch(68% 0.032 252)",
+          "oklch(75% 0.03 252)",
+          "oklch(87% 0.018 252)",
+          "oklch(95% 0.008 252)"
+        ]
+      },
+      "dark-canvas": {
+        "role": "neutral",
+        "displayName": "Deep Black-Navy Ground",
+        "canonical": "#040a15",
+        "tonalRamp": [
+          "oklch(14% 0.025 258)",
+          "oklch(22% 0.04 258)",
+          "oklch(33% 0.045 258)",
+          "oklch(46% 0.04 258)",
+          "oklch(60% 0.035 258)",
+          "oklch(74% 0.025 258)",
+          "oklch(87% 0.015 258)",
+          "oklch(95% 0.006 258)"
+        ]
+      },
+      "dark-canvas-alt": {
+        "role": "neutral",
+        "displayName": "Deep Navy Alt Ground",
+        "canonical": "#071020",
+        "tonalRamp": [
+          "oklch(15% 0.028 256)",
+          "oklch(23% 0.042 256)",
+          "oklch(34% 0.048 256)",
+          "oklch(47% 0.042 256)",
+          "oklch(61% 0.035 256)",
+          "oklch(75% 0.025 256)",
+          "oklch(87% 0.015 256)",
+          "oklch(95% 0.006 256)"
+        ]
+      },
+      "dark-surface": {
+        "role": "neutral",
+        "displayName": "Dark Card Navy",
+        "canonical": "#0a1628",
+        "tonalRamp": [
+          "oklch(15% 0.032 256)",
+          "oklch(22% 0.045 256)",
+          "oklch(33% 0.05 256)",
+          "oklch(46% 0.045 256)",
+          "oklch(60% 0.038 256)",
+          "oklch(74% 0.028 256)",
+          "oklch(86% 0.016 256)",
+          "oklch(95% 0.007 256)"
+        ]
+      },
+      "dark-surface-alt": {
+        "role": "neutral",
+        "displayName": "Dark Surface Wash",
+        "canonical": "#11223b",
+        "tonalRamp": [
+          "oklch(16% 0.035 256)",
+          "oklch(25% 0.05 256)",
+          "oklch(35% 0.052 256)",
+          "oklch(48% 0.048 256)",
+          "oklch(62% 0.038 256)",
+          "oklch(75% 0.028 256)",
+          "oklch(87% 0.016 256)",
+          "oklch(95% 0.007 256)"
+        ]
+      },
+      "dark-nav-frosted": {
+        "role": "neutral",
+        "displayName": "Frosted Dark Navy Glass",
+        "canonical": "rgba(10, 22, 40, 0.9)",
+        "tonalRamp": [
+          "oklch(15% 0.032 256)",
+          "oklch(22% 0.045 256)",
+          "oklch(33% 0.05 256)",
+          "oklch(46% 0.045 256)",
+          "oklch(60% 0.038 256)",
+          "oklch(74% 0.028 256)",
+          "oklch(86% 0.016 256)",
+          "oklch(95% 0.007 256)"
+        ]
+      },
+      "dark-ink-soft": {
+        "role": "neutral",
+        "displayName": "Dark Prose Mist",
+        "canonical": "#c5d3e6",
+        "tonalRamp": [
+          "oklch(17% 0.02 252)",
+          "oklch(28% 0.028 252)",
+          "oklch(41% 0.03 252)",
+          "oklch(55% 0.03 252)",
+          "oklch(69% 0.028 252)",
+          "oklch(81% 0.025 252)",
+          "oklch(89% 0.018 252)",
+          "oklch(96% 0.008 252)"
+        ]
+      },
+      "dark-ink-muted": {
+        "role": "neutral",
+        "displayName": "Dark Muted Steel",
+        "canonical": "#92a7c4",
+        "tonalRamp": [
+          "oklch(17% 0.022 252)",
+          "oklch(28% 0.032 252)",
+          "oklch(41% 0.038 252)",
+          "oklch(55% 0.038 252)",
+          "oklch(68% 0.036 252)",
+          "oklch(75% 0.034 252)",
+          "oklch(87% 0.018 252)",
+          "oklch(95% 0.008 252)"
+        ]
+      },
+      "dark-line": {
+        "role": "neutral",
+        "displayName": "Dark Hairline",
+        "canonical": "#1c314f",
+        "tonalRamp": [
+          "oklch(16% 0.035 255)",
+          "oklch(24% 0.05 255)",
+          "oklch(33% 0.052 255)",
+          "oklch(45% 0.048 255)",
+          "oklch(59% 0.04 255)",
+          "oklch(73% 0.03 255)",
+          "oklch(86% 0.018 255)",
+          "oklch(95% 0.007 255)"
+        ]
+      },
+      "dark-line-strong": {
+        "role": "neutral",
+        "displayName": "Dark Strong Hairline",
+        "canonical": "#375680",
+        "tonalRamp": [
+          "oklch(17% 0.04 255)",
+          "oklch(27% 0.055 255)",
+          "oklch(37% 0.065 255)",
+          "oklch(47% 0.065 255)",
+          "oklch(61% 0.055 255)",
+          "oklch(75% 0.038 255)",
+          "oklch(87% 0.02 255)",
+          "oklch(95% 0.008 255)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero primary headline (h1) with cobalt second-line accent split."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Major section titles (h2) anchored above hairline dividers."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Flat project case-study titles, experience titles, and capability matrix headers."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Recruiter-scannable prose paragraphs, UI labels, and evidence descriptions (52ch-68ch)."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Strict JetBrains Mono identifiers for terminal lines, code, IPs, stack lines, and logo mark."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-sm",
+        "value": "0 1px 2px rgba(15, 34, 61, 0.05), 0 4px 12px rgba(15, 34, 61, 0.05)",
+        "purpose": "Subtle lift for the unboxed semantic attack-to-detection table, active scroll-spy nav pill, and scrolled sticky header (dark: 0 1px 2px rgba(0, 0, 0, 0.35), 0 4px 14px rgba(0, 0, 0, 0.28))."
+      },
+      {
+        "name": "shadow-card",
+        "value": "0 1px 3px rgba(15, 34, 61, 0.04), 0 10px 28px rgba(15, 34, 61, 0.07)",
+        "purpose": "Elevation for the side-by-side contact form and dark-navy contact sidebar panes (dark: 0 2px 4px rgba(0, 0, 0, 0.3), 0 12px 30px rgba(0, 0, 0, 0.34))."
+      },
+      {
+        "name": "shadow",
+        "value": "0 20px 48px rgba(7, 19, 36, 0.16), 0 2px 8px rgba(7, 19, 36, 0.06)",
+        "purpose": "High-depth instrument shadow for the hero terminal dossier and ZeroBox preview frame (dark: 0 24px 56px rgba(0, 0, 0, 0.56))."
+      },
+      {
+        "name": "shadow-btn",
+        "value": "0 6px 18px rgba(15, 34, 61, 0.14)",
+        "purpose": "Tactile elevation under primary pill CTA buttons (dark: 0 8px 22px rgba(0, 0, 0, 0.32))."
+      }
+    ],
+    "motion": [
+      {
+        "name": "dur-fast",
+        "value": "150ms",
+        "purpose": "Interactive state transitions for buttons, nav pills, filter pills, and inputs."
+      },
+      {
+        "name": "dur-mid",
+        "value": "210ms",
+        "purpose": "Scrolled header elevation and accordion chevron rotation when toggling dossier drawers."
+      },
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Primary decelerating easing curve for tactile hover, press, scroll-spy, and drawer state transitions."
+      },
+      {
+        "name": "ease-in-out",
+        "value": "cubic-bezier(0.77, 0, 0.175, 1)",
+        "purpose": "Symmetric easing token defined for balanced layout transitions."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "560px" },
+      { "name": "md", "value": "760px" },
+      { "name": "lg", "value": "960px" },
+      { "name": "wrap-max", "value": "1180px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Pill-shaped high-contrast primary action button for main portfolio CTAs and form submission.",
+      "html": "<button type=\"button\" class=\"ds-btn ds-btn-primary\">View Projects</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 22px; border-radius: var(--radius-pill, 999px); font-weight: 700; font-size: 0.94rem; font-family: var(--font-sans, 'Public Sans', system-ui, sans-serif); min-height: 46px; cursor: pointer; border: 1px solid var(--btn, #132844); transition: background-color var(--dur-fast, 150ms) var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)), border-color var(--dur-fast, 150ms) var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)), color var(--dur-fast, 150ms) var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)), transform var(--dur-fast, 150ms) var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)); } .ds-btn-primary { background-color: var(--btn, #132844); color: var(--btn-ink, #ffffff); box-shadow: var(--shadow-btn, 0 6px 18px rgba(15, 34, 61, 0.14)); } .ds-btn-primary:hover { background-color: var(--accent, #1d4472); border-color: var(--accent, #1d4472); color: var(--accent-ink, #ffffff); } .ds-btn-primary:focus-visible { outline: 2px solid var(--accent, #1d4472); outline-offset: 3px; } .ds-btn-primary:active { transform: scale(0.97); }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Pill-shaped outlined secondary action button for Resume PDF and external repository links.",
+      "html": "<a href=\"#resume\" class=\"ds-btn-secondary\">Resume (PDF)</a>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 22px; border-radius: var(--radius-pill, 999px); font-weight: 700; font-size: 0.94rem; font-family: var(--font-sans, 'Public Sans', system-ui, sans-serif); min-height: 46px; text-decoration: none; cursor: pointer; border: 1px solid var(--line-strong, #9cb0c9); background-color: var(--surface, #ffffff); color: var(--ink, #132844); transition: background-color var(--dur-fast, 150ms) var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)), border-color var(--dur-fast, 150ms) var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)), color var(--dur-fast, 150ms) var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)), transform var(--dur-fast, 150ms) var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)); } .ds-btn-secondary:hover { background-color: var(--accent-soft, #e6eef8); border-color: var(--accent, #1d4472); color: var(--accent-strong, #102b4d); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--accent, #1d4472); outline-offset: 3px; } .ds-btn-secondary:active { transform: scale(0.97); }"
+    },
+    {
+      "name": "Sticky Navigation Bar",
+      "kind": "nav",
+      "refersTo": "nav-bar",
+      "description": "Frosted sticky header bar with 8px prompt mark, segmented pill rail with scroll-spy active pill, Resume pill CTA, and theme toggle.",
+      "html": "<header class=\"ds-nav-wrap\"><nav class=\"ds-nav\" aria-label=\"Primary\"><a class=\"ds-nav-logo\" href=\"#top\"><span class=\"ds-nav-mark\" aria-hidden=\"true\">&gt;_</span> DANIEL<span class=\"ds-nav-surname\">&nbsp;DAYAN</span></a><div class=\"ds-nav-links\"><a href=\"#projects\" aria-current=\"location\">Projects</a><a href=\"#labs\">Labs</a><a href=\"#certs\">Experience</a><a href=\"#contact\">Contact</a></div><div class=\"ds-nav-actions\"><a class=\"ds-nav-resume\" href=\"#resume\">Resume</a><button type=\"button\" class=\"ds-theme-btn\" aria-label=\"Switch to dark mode\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z\" /></svg></button></div></nav></header>",
+      "css": ".ds-nav-wrap { background-color: var(--nav-bg, rgba(255, 255, 255, 0.9)); backdrop-filter: blur(14px) saturate(1.25); -webkit-backdrop-filter: blur(14px) saturate(1.25); border-bottom: 1px solid var(--line, #d6e0ec); transition: box-shadow var(--dur-mid, 210ms) var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)), border-color var(--dur-mid, 210ms) var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)), background-color var(--dur-mid, 210ms) var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)); } .ds-nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 66px; padding: 0 28px; max-width: var(--wrap-max, 1180px); margin: 0 auto; } .ds-nav-logo { font-family: var(--font-mono, 'JetBrains Mono', monospace); font-weight: 700; color: var(--ink, #132844); text-decoration: none; font-size: 0.92rem; letter-spacing: -0.02em; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; transition: color var(--dur-fast, 150ms) var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)); } .ds-nav-mark { width: 28px; height: 28px; border-radius: var(--radius-sm, 8px); background-color: var(--btn, #132844); color: var(--btn-ink, #ffffff); display: grid; place-items: center; font-size: 0.8125rem; line-height: 1; transition: background-color var(--dur-fast, 150ms) var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)), color var(--dur-fast, 150ms) var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)); } .ds-nav-surname { color: var(--accent, #1d4472); } .ds-nav-logo:hover { color: var(--accent-strong, #102b4d); } .ds-nav-logo:hover .ds-nav-mark { background-color: var(--accent, #1d4472); color: var(--accent-ink, #ffffff); } .ds-nav-links { display: flex; align-items: center; gap: 2px; padding: 4px; background-color: var(--bg-2, #f4f6fa); border: 1px solid var(--line, #d6e0ec); border-radius: var(--radius-pill, 999px); } .ds-nav-links a { display: inline-flex; align-items: center; min-height: 38px; padding: 0 16px; border-radius: var(--radius-pill, 999px); color: var(--ink-soft, #364c6b); text-decoration: none; font-family: var(--font-sans, 'Public Sans', system-ui, sans-serif); font-size: 0.875rem; font-weight: 600; transition: color var(--dur-fast, 150ms) var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)), background-color var(--dur-fast, 150ms) var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)), box-shadow var(--dur-fast, 150ms) var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)), transform var(--dur-fast, 150ms) var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)); } .ds-nav-links a[aria-current=\"location\"] { background-color: var(--surface, #ffffff); color: var(--ink, #132844); box-shadow: var(--shadow-sm, 0 1px 2px rgba(15, 34, 61, 0.05), 0 4px 12px rgba(15, 34, 61, 0.05)); } .ds-nav-links a:not([aria-current=\"location\"]):hover { color: var(--ink, #132844); background-color: var(--surface-2, #edf2f8); } .ds-nav-links a:active { transform: scale(0.97); } .ds-nav-actions { display: flex; align-items: center; gap: 8px; } .ds-nav-resume { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 16px; border-radius: var(--radius-pill, 999px); background-color: var(--btn, #132844); color: var(--btn-ink, #ffffff); font-family: var(--font-sans, 'Public Sans', system-ui, sans-serif); font-size: 0.875rem; font-weight: 700; text-decoration: none; transition: background-color var(--dur-fast, 150ms) var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)), color var(--dur-fast, 150ms) var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)), transform var(--dur-fast, 150ms) var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)); } .ds-nav-resume:hover { background-color: var(--accent, #1d4472); color: var(--accent-ink, #ffffff); } .ds-nav-resume:active { transform: scale(0.97); } .ds-nav-links a:focus-visible, .ds-nav-logo:focus-visible, .ds-nav-resume:focus-visible, .ds-theme-btn:focus-visible { outline: 2px solid var(--accent, #1d4472); outline-offset: 3px; } .ds-theme-btn { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--radius-pill, 999px); background-color: var(--surface-2, #edf2f8); border: 1px solid var(--line, #d6e0ec); color: var(--ink, #132844); cursor: pointer; transition: border-color var(--dur-fast, 150ms) var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)), color var(--dur-fast, 150ms) var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)), transform var(--dur-fast, 150ms) var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)); } .ds-theme-btn svg { width: 18px; height: 18px; } .ds-theme-btn:hover { border-color: var(--accent, #1d4472); color: var(--accent, #1d4472); } .ds-theme-btn:active { transform: scale(0.96); }"
+    },
+    {
+      "name": "Transcript Filter Chip Bar",
+      "kind": "chip",
+      "refersTo": "filter-chip",
+      "description": "Pill-shaped segmented filter bar used to filter the 32 completed HTB Academy modules by track.",
+      "html": "<div class=\"ds-filter-bar\" role=\"group\" aria-label=\"Filter modules\"><button type=\"button\" class=\"ds-filter-btn\" aria-pressed=\"true\">All (32)</button><button type=\"button\" class=\"ds-filter-btn\" aria-pressed=\"false\">Web &amp; AppSec (15)</button><button type=\"button\" class=\"ds-filter-btn\" aria-pressed=\"false\">Network &amp; Pentest (10)</button></div>",
+      "css": ".ds-filter-bar { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: var(--radius-pill, 999px); background-color: var(--surface, #ffffff); border: 1px solid var(--line, #d6e0ec); } .ds-filter-btn { min-height: 44px; padding: 8px 16px; border-radius: var(--radius-pill, 999px); border: 0; background-color: transparent; color: var(--ink-soft, #364c6b); font-family: var(--font-sans, 'Public Sans', system-ui, sans-serif); font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: background-color var(--dur-fast, 150ms) var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)), color var(--dur-fast, 150ms) var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)), transform var(--dur-fast, 150ms) var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)); } .ds-filter-btn[aria-pressed=\"true\"] { background-color: var(--btn, #132844); color: var(--btn-ink, #ffffff); } .ds-filter-btn:not([aria-pressed=\"true\"]):hover { color: var(--ink, #132844); background-color: var(--surface-2, #edf2f8); } .ds-filter-btn:focus-visible { outline: 2px solid var(--accent, #1d4472); outline-offset: 3px; } .ds-filter-btn:active { transform: scale(0.97); }"
+    },
+    {
+      "name": "Text Input Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "High-contrast labeled text input with explicit focus outline and aria-invalid error styling.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-field-label\" for=\"dsEmail\">Email</label><input id=\"dsEmail\" class=\"ds-input\" type=\"email\" placeholder=\"you@company.com\" /></div>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 6px; font-family: var(--font-sans, 'Public Sans', system-ui, sans-serif); } .ds-field-label { font-weight: 700; font-size: 0.9rem; color: var(--ink, #132844); } .ds-input { width: 100%; min-height: 46px; border: 1px solid var(--line-strong, #9cb0c9); border-radius: var(--radius-sm, 8px); background-color: var(--bg, #ffffff); color: var(--ink, #132844); padding: 11px 14px; font-family: inherit; font-size: 1rem; transition: border-color var(--dur-fast, 150ms) var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)), background-color var(--dur-fast, 150ms) var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)); } .ds-input:hover { border-color: var(--accent, #1d4472); } .ds-input:focus-visible { outline: 2px solid var(--accent, #1d4472); outline-offset: 3px; border-color: var(--accent, #1d4472); } .ds-input[aria-invalid=\"true\"] { border-color: var(--danger, #b91c1c); }"
+    },
+    {
+      "name": "Flat Project Case Study",
+      "kind": "card",
+      "refersTo": "project-case-study",
+      "description": "Top-ruled architectural project case study combining display title, cobalt status meta, and hairline proof ledger.",
+      "html": "<article class=\"ds-proj\"><h3 class=\"ds-proj-title\">ZeroBox (ctftracker.com)</h3><div class=\"ds-proj-top\"><span class=\"ds-proj-cat\">Source-available workspace (ZNSL-1.0)</span><span class=\"ds-proj-status\">Live since Oct 7, 2026</span></div><p class=\"ds-proj-sub\">Offline CTF tracker with exam simulator, attack graphs and evidence vault.</p><div class=\"ds-pblocks\"><div class=\"ds-pblock\"><span class=\"ds-plabel\">Problem</span><p>Notes and recon payloads scattered across plain files.</p></div><div class=\"ds-pblock ds-pblock-result\"><span class=\"ds-plabel\">Result</span><p>20,000+ unique visitors and 30,000+ pageviews.</p></div></div></article>",
+      "css": ".ds-proj { padding-top: 28px; border-top: 1px solid var(--line, #d6e0ec); font-family: var(--font-sans, 'Public Sans', system-ui, sans-serif); color: var(--ink, #132844); background-color: var(--bg, #ffffff); } .ds-proj-title { font-family: var(--font-display, 'Archivo', system-ui, sans-serif); margin: 0 0 6px; font-size: 1.65rem; line-height: 1.18; letter-spacing: -0.025em; font-weight: 800; } .ds-proj-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; } .ds-proj-cat { font-size: 0.875rem; font-weight: 600; color: var(--ink-faint, #4b6180); } .ds-proj-status { font-size: 0.875rem; font-weight: 700; color: var(--ok-ink, #1d4472); } .ds-proj-sub { color: var(--ink-soft, #364c6b); margin: 0 0 22px; font-size: 1rem; line-height: 1.6; } .ds-pblocks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background-color: var(--line, #d6e0ec); border-top: 1px solid var(--line, #d6e0ec); border-bottom: 1px solid var(--line, #d6e0ec); } .ds-pblock { background-color: var(--bg, #ffffff); padding: 20px 22px; } .ds-plabel { font-size: 0.875rem; font-weight: 700; display: block; margin-bottom: 8px; color: var(--ink-faint, #4b6180); } .ds-pblock-result .ds-plabel { color: var(--accent, #1d4472); } .ds-pblock p { margin: 0; color: var(--ink-soft, #364c6b); font-size: 0.94rem; line-height: 1.62; }"
+    },
+    {
+      "name": "Dark-Navy Terminal Dossier",
+      "kind": "custom",
+      "refersTo": "terminal-dossier",
+      "description": "Persistent deep-navy hero telemetry console summarizing lab, SIEM, and CTF proof with cobalt/ice-blue status flags.",
+      "html": "<aside class=\"ds-term\"><div class=\"ds-term-bar\"><span class=\"ds-term-host\">soc-triage@0xdnd:~</span><div class=\"ds-term-right\"><span class=\"ds-term-live\">Verified profile</span><button type=\"button\" class=\"ds-term-copy\">Copy</button></div></div><pre class=\"ds-term-body\"><span class=\"ds-p\">$</span> <span class=\"ds-c\">qradar --verify-itq-lab</span>\n<span class=\"ds-g\">[ok]</span> WinCollect 10.1.8 -&gt; FortiGate Syslog 514 -&gt; Event 4720</pre><div class=\"ds-term-foot\"><span><b>Lab:</b> AD &amp; Kerberoasting</span><span><b>SIEM:</b> QRadar + WinCollect</span></div></aside>",
+      "css": ".ds-term { background-color: var(--term-bg, #071324); border-radius: var(--radius, 14px); overflow: hidden; box-shadow: var(--shadow, 0 20px 48px rgba(7, 19, 36, 0.16), 0 2px 8px rgba(7, 19, 36, 0.06)); border: 1px solid var(--term-line, #1f3657); color: var(--term-ink, #c5d4e8); font-family: var(--font-mono, 'JetBrains Mono', monospace); } .ds-term-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 16px; background-color: var(--term-head, #0c1d36); border-bottom: 1px solid var(--term-line, #1f3657); } .ds-term-host { color: var(--term-muted, #93accb); font-size: 0.8125rem; font-weight: 600; } .ds-term-right { display: flex; align-items: center; gap: 10px; } .ds-term-live { font-size: 0.8125rem; font-weight: 600; color: var(--term-signal, #8db4e2); } .ds-term-copy { min-height: 32px; padding: 4px 12px; border-radius: var(--radius-pill, 999px); border: 1px solid var(--term-line, #1f3657); background-color: var(--navy-panel-2, #112542); color: var(--term-cmd, #f1f5fb); font-family: var(--font-sans, 'Public Sans', system-ui, sans-serif); font-size: 0.8125rem; font-weight: 600; cursor: pointer; transition: background-color var(--dur-fast, 150ms) var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)), border-color var(--dur-fast, 150ms) var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)), transform var(--dur-fast, 150ms) var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)); } .ds-term-copy:hover { border-color: var(--term-blue, #8db4e2); background-color: var(--navy-panel, #0a192f); } .ds-term-copy:focus-visible { outline: 2px solid var(--accent, #1d4472); outline-offset: 3px; } .ds-term-copy:active { transform: scale(0.97); } .ds-term-body { margin: 0; padding: 18px 18px 20px; font-family: inherit; font-size: 0.8125rem; line-height: 1.72; white-space: pre-wrap; } .ds-p { color: var(--term-blue, #8db4e2); font-weight: 700; } .ds-c { color: var(--term-cmd, #f1f5fb); font-weight: 600; } .ds-g { color: var(--term-signal, #8db4e2); font-weight: 700; } .ds-term-foot { border-top: 1px solid var(--term-line, #1f3657); padding: 11px 18px; display: flex; gap: 10px 18px; flex-wrap: wrap; font-size: 0.8125rem; color: var(--term-muted, #93accb); } .ds-term-foot b { color: var(--term-cmd, #f1f5fb); font-weight: 600; }"
+    },
+    {
+      "name": "Expandable Dossier Drawer",
+      "kind": "custom",
+      "refersTo": "dossier-drawer",
+      "description": "Native details/summary disclosure drawer housing verified transcripts and lab topologies.",
+      "html": "<details class=\"ds-drawer\"><summary class=\"ds-drawer-summary\"><span class=\"ds-drawer-left\"><span>Verified HTB Academy Transcript: 32 completed modules</span><span class=\"ds-drawer-meta\">262 targets | Top 5%</span></span><svg class=\"ds-drawer-chevron\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"6 9 12 15 18 9\" /></svg></summary><div class=\"ds-drawer-body\">Filterable transcript modules and curriculum breakdown.</div></details>",
+      "css": ".ds-drawer { background-color: var(--surface, #ffffff); border: 1px solid var(--line, #d6e0ec); border-radius: var(--radius, 14px); overflow: hidden; font-family: var(--font-sans, 'Public Sans', system-ui, sans-serif); } .ds-drawer-summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 54px; padding: 14px 20px; cursor: pointer; font-weight: 700; font-size: 0.96rem; color: var(--ink, #132844); transition: background-color var(--dur-fast, 150ms) var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)); } .ds-drawer-summary::-webkit-details-marker { display: none; } .ds-drawer-summary:hover { background-color: var(--surface-2, #edf2f8); } .ds-drawer-summary:focus-visible { outline: 2px solid var(--accent, #1d4472); outline-offset: 3px; } .ds-drawer-left { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; } .ds-drawer-meta { font-size: 0.875rem; font-weight: 500; color: var(--ink-faint, #4b6180); font-variant-numeric: tabular-nums; } .ds-drawer-chevron { width: 18px; height: 18px; flex: none; color: var(--accent, #1d4472); transition: transform var(--dur-mid, 210ms) var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)); } .ds-drawer[open] .ds-drawer-chevron { transform: rotate(180deg); } .ds-drawer-body { padding: 20px; border-top: 1px solid var(--line, #d6e0ec); background-color: var(--bg-2, #f4f6fa); color: var(--ink-soft, #364c6b); font-size: 0.92rem; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Crisp Technical Dossier",
+    "overview": "This design system treats a cybersecurity portfolio like a printed technical brief paired with live telemetry instruments. The default Crisp White-Navy surface places high-contrast deep navy typography on pure white paper, structured by 1px hairline grids and flat top-ruled case studies rather than nested card cages. Persistent dark-navy surfaces are reserved exclusively for technical artifacts—the hero terminal dossier, ZeroBox workspace frame, platform icon badges, semantic table headers, and the direct-contact panel—so evidence reads immediately like a real operational console.\n\nA full-parity Deep Black-Navy dark mode flips the surrounding page into an obsidian navy ground with ice-blue accents while preserving WCAG 2.1 AA contrast (>= 4.5:1) across every text, border, and semantic state. Verified operational statuses, live availability dots, and terminal `[ok]`/`[live]` telemetry signals are strictly unified in cobalt and ice-blue (`#1d4472` / `#8db4e2` / `#9cc2ed`) with zero green accents. Motion is restrained and tactile: fast 150ms–210ms ease-out state changes gated to pointer devices, accompanied by complete `prefers-reduced-motion` suppression.\n\nConfirmed visual rejections: no dark-only neon/matrix hacker clichés, no green terminal or status accents, no nested card boxes inside cards, and no decorative status badges without verified operational data.",
+    "keyCharacteristics": [
+      "Crisp White-Navy default polarity with a persistent Deep Black-Navy dark mode toggle and zero green palette tokens",
+      "1px hairline ledger grids (`gap: 1px` on hairline backgrounds) and flat top-ruled case studies with zero nested card wrappers",
+      "Segmented pill navigation rail (`#f4f6fa` track, elevated `#ffffff` active scroll-spy pill) paired with a sticky scroll-elevated header and Resume pill CTA",
+      "Persistent dark-navy telemetry containers for terminal output, table headers, and contact channels",
+      "Architectural display headlines (`Archivo`), neutral readable prose and UI labels (`Public Sans`), and strict monospace identifiers (`JetBrains Mono`)"
+    ],
+    "rules": [
+      {
+        "name": "The Contrast-First Dual Polarity Rule",
+        "body": "Every foreground/background token pair across both light and dark themes must maintain at least 4.5:1 WCAG 2.1 AA contrast; never introduce mid-tone gray text on tinted surfaces without verifying contrast.",
+        "section": "colors"
+      },
+      {
+        "name": "The Persistent Navy Telemetry Rule",
+        "body": "Technical console artifacts—the hero terminal dossier, screenshot frame, semantic table headers, and contact link panel—stay grounded in deep navy (`#071324`–`#0a192f`) regardless of page theme so operational proof remains visually anchored.",
+        "section": "colors"
+      },
+      {
+        "name": "The Monochrome Cobalt Signal Rule",
+        "body": "Positive telemetry, availability indicators, IPsec VPN paths, and verified status notes share the cobalt/ice-blue accent ramp (`#1d4472` light, `#8db4e2`/`#9cc2ed` dark) rather than introducing green accents.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Proof Rule",
+        "body": "Every numeric metric—visitor counts, lab hours, rooted machines, curriculum hours, and timeline dates—must set `font-variant-numeric: tabular-nums` so columns and ledger cells align cleanly.",
+        "section": "typography"
+      },
+      {
+        "name": "The Strict Mono Boundary Rule",
+        "body": "Reserve `JetBrains Mono` exclusively for terminal streams, commands, IPs, hostnames, code identifiers, stack lines, and the `>_` logo; set all prose labels, UI filter chips, table headers, and timeline metadata in `Public Sans`.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline Before Shadow Rule",
+        "body": "Default to `1px solid var(--line)` borders and `1px` hairline grid seams to divide content; apply `box-shadow` only to scrolled navigation, active nav pills, primary CTAs, the semantic table, side-by-side contact panes, and dark-navy instrument frames.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do enforce WCAG 2.1 AA contrast (>= 4.5:1) across every foreground/background pair in both light and dark modes.",
+      "Do preserve persistent dark-navy tokens (`#071324`–`#0a192f`) for terminal, preview frame, table header, and contact link panels across theme switches.",
+      "Do gate hover states inside `@media (hover: hover) and (pointer: fine)` and honor `@media (prefers-reduced-motion: reduce)` by collapsing animation/transition durations to `0.01ms`.",
+      "Do use `1px` hairline grid seams (`gap: 1px` on `var(--line)`) and flat top-ruled case studies instead of wrapping cards inside bordered/shadowed shells.",
+      "Do keep all interactive targets (buttons, mobile nav links, filter chips, theme toggle, drawers) at `44px` minimum height (desktop pill rail links at `38px` inside the `48px` rail) for accessible touch and keyboard use."
+    ],
+    "donts": [
+      "Don't introduce green accents or generic hacker-terminal clichés (neon lime matrix text on pure black `#000000`, scanline overlays, or glowing CRT borders).",
+      "Don't nest bordered or shadowed cards inside project sections, tables, or contact shells.",
+      "Don't use `JetBrains Mono` for UI labels, filter pills, table headers, or prose; keep monospace strictly for terminal output, code, IPs, stack lines, and the `>_` mark.",
+      "Don't rely on `transition: all`; transition only explicit visual properties (`background-color`, `border-color`, `color`, `box-shadow`, `transform`) at `150ms`–`210ms`."
+    ]
+  }
+}

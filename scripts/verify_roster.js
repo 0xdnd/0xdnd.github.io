@@ -1,105 +1,123 @@
 const fs = require('fs');
+const path = require('path');
 
-const html = fs.readFileSync('index.html', 'utf8');
+const ROOT = path.resolve(__dirname, '..');
 
-const tableRows = (html.match(/<tr data-category=/g) || []).length;
-const hasActiveLine = html.includes('2 Active') && html.includes('Reactor &amp; Kobold');
-const projectCards = (html.match(/class="project-card[^"]*"/g) || []).length;
-const topPercent = (html.match(/Top\s+(5|10)%/gi) || []).length;
-const rosterCards = (html.match(/class="roster-card"/g) || []).length;
-const has50Plus = html.includes('50+') || html.includes('50&#43;');
-const hasActiveStat = html.includes('2 Active') && html.includes('Reactor &amp; Kobold');
-const has251 = html.includes('251');
-const hasSplitHours = /\(\d+h\)/i.test(html) || /\d+h\s+lecture/i.test(html);
-
-const hasWriteupsSection = html.includes('id="writeups"');
-const writeupAnchorsCount = (html.match(/href="#writeups"/g) || []).length;
-const hasContact06 = html.includes('06 // Contact');
-const readmeHasWriteups = fs.readFileSync('README.md', 'utf8').includes('#writeups');
-
-const hasIsraelMoD = html.includes('Israel Ministry of Defense');
-const hasMoDWord = /\bMoD\b/.test(html);
-const hasITQCollege = html.includes('ITQ College');
-const hasCyberSecurityImplementer = html.includes('Cyber Security Implementer');
-
-console.log('--- CURATED VERIFICATION AUDIT ---');
-console.log(`Curated Table Rows: ${tableRows}`);
-console.log(`2 Active stat card present: ${hasActiveLine} (Must be true)`);
-console.log(`Featured Project Cards: ${projectCards}`);
-console.log(`Purged Roster Cards Count: ${rosterCards} (Must be 0)`);
-console.log(`Gamified Top 5%/10% Rankings: ${topPercent} (Must be 0)`);
-console.log(`Contains 251 Targets: ${has251} (Must be false)`);
-console.log(`Contains Split Hours: ${hasSplitHours} (Must be false)`);
-console.log(`50+ Solved Metric Present: ${has50Plus}`);
-console.log(`Active Stat Card Present: ${hasActiveStat}`);
-console.log(`Writeups Section Present: ${hasWriteupsSection} (Must be false)`);
-console.log(`Writeup Anchors Count: ${writeupAnchorsCount} (Must be 0)`);
-console.log(`06 // Contact Label Present: ${hasContact06} (Must be true)`);
-console.log(`README.md Contains #writeups: ${readmeHasWriteups} (Must be false)`);
-console.log(`Contains "Israel Ministry of Defense": ${hasIsraelMoD} (Must be false)`);
-console.log(`Contains "\\bMoD\\b": ${hasMoDWord} (Must be false)`);
-console.log(`Contains "ITQ College": ${hasITQCollege} (Must be true)`);
-console.log(`Contains "Cyber Security Implementer": ${hasCyberSecurityImplementer} (Must be true)`);
-
-if (projectCards !== 2) {
-  console.error('FAIL: Expected exactly 2 project cards.');
-  process.exit(1);
-}
-if (topPercent !== 0) {
-  console.error('FAIL: Found gamified Top 5%/10% rankings.');
-  process.exit(1);
-}
-if (has251) {
-  console.error('FAIL: Found 251 targets count.');
-  process.exit(1);
-}
-if (hasSplitHours) {
-  console.error('FAIL: Found split hours.');
-  process.exit(1);
-}
-if (tableRows !== 4) {
-  console.error(`FAIL: Expected 4 curated table rows, got ${tableRows}.`);
-  process.exit(1);
-}
-if (!hasActiveLine) {
-  console.error('FAIL: Missing "2 Active" stat card in index.html.');
-  process.exit(1);
-}
-if (rosterCards !== 0) {
-  console.error(`FAIL: Roster grid was not purged (found ${rosterCards} cards).`);
-  process.exit(1);
-}
-if (hasWriteupsSection) {
-  console.error('FAIL: Found id="writeups" section in index.html.');
-  process.exit(1);
-}
-if (writeupAnchorsCount !== 0) {
-  console.error(`FAIL: Found ${writeupAnchorsCount} anchors pointing to #writeups.`);
-  process.exit(1);
-}
-if (!hasContact06) {
-  console.error('FAIL: Missing "06 // Contact" in index.html.');
-  process.exit(1);
-}
-if (readmeHasWriteups) {
-  console.error('FAIL: README.md contains references to #writeups.');
-  process.exit(1);
-}
-if (hasIsraelMoD) {
-  console.error('FAIL: Found "Israel Ministry of Defense" in index.html.');
-  process.exit(1);
-}
-if (hasMoDWord) {
-  console.error('FAIL: Found "\\bMoD\\b" in index.html.');
-  process.exit(1);
-}
-if (!hasITQCollege) {
-  console.error('FAIL: Missing "ITQ College" in index.html.');
-  process.exit(1);
-}
-if (!hasCyberSecurityImplementer) {
-  console.error('FAIL: Missing "Cyber Security Implementer" in index.html.');
-  process.exit(1);
+function readText(relPath) {
+  return fs.readFileSync(path.join(ROOT, relPath), 'utf8');
 }
 
-console.log('PASSED ALL INTEGRITY CHECKS WITH ZERO BLOAT.');
+function readBytes(relPath) {
+  return fs.readFileSync(path.join(ROOT, relPath));
+}
+
+function countLines(content) {
+  return content.split(/\r?\n/).length;
+}
+
+const failures = [];
+function check(label, condition, detail) {
+  console.log(`${condition ? 'PASS' : 'FAIL'} | ${label}${detail ? ` (${detail})` : ''}`);
+  if (!condition) failures.push(`${label}${detail ? `: ${detail}` : ''}`);
+}
+
+const html = readText('index.html');
+const tokensCss = readText('styles/tokens.css');
+const mainCss = readText('styles/main.css');
+const appJs = readText('scripts/app.js');
+const readme = readText('README.md');
+
+console.log('--- PORTFOLIO INTEGRITY, SECURITY & ASSET AUDIT ---');
+
+// 1. Source file maintainability ceiling (< 800 lines)
+check('index.html < 800 lines', countLines(html) < 800, `${countLines(html)} lines`);
+check('styles/tokens.css < 800 lines', countLines(tokensCss) < 800, `${countLines(tokensCss)} lines`);
+check('styles/main.css < 800 lines', countLines(mainCss) < 800, `${countLines(mainCss)} lines`);
+check('scripts/app.js < 800 lines', countLines(appJs) < 800, `${countLines(appJs)} lines`);
+
+// 2. Binary PNG verification (og.png 1200x630 and assets/zerobox-preview.png)
+const pngSig = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+const ogBuf = readBytes('og.png');
+const ogIsPng = ogBuf.subarray(0, 8).equals(pngSig);
+const ogW = ogIsPng ? ogBuf.readUInt32BE(16) : 0;
+const ogH = ogIsPng ? ogBuf.readUInt32BE(20) : 0;
+check('og.png is valid binary 1200x630 PNG', ogIsPng && ogW === 1200 && ogH === 630, `${ogW}x${ogH}, ${ogBuf.length}B`);
+
+const zbBuf = readBytes('assets/zerobox-preview.png');
+const zbIsPng = zbBuf.subarray(0, 8).equals(pngSig);
+const zbW = zbIsPng ? zbBuf.readUInt32BE(16) : 0;
+const zbH = zbIsPng ? zbBuf.readUInt32BE(20) : 0;
+check('assets/zerobox-preview.png is valid binary PNG', zbIsPng && zbW >= 1280 && zbH >= 760, `${zbW}x${zbH}, ${zbBuf.length}B`);
+
+// 3. Strict CSP & XSS hygiene
+check('Strict CSP meta present', /http-equiv="Content-Security-Policy"/.test(html) && html.includes("script-src 'self'"));
+check('Zero inline style="..." attributes in index.html', !/\sstyle="/i.test(html));
+const inlineScripts = (html.match(/<script(?![^>]*(?:\bsrc=|type="application\/ld\+json"))[^>]*>/gi) || []).length;
+check('Zero executable inline <script> blocks', inlineScripts === 0, `${inlineScripts} found`);
+check('Zero innerHTML/outerHTML/eval/document.write/console.log in app.js', !/\b(innerHTML|outerHTML|insertAdjacentHTML|eval\s*\(|new\s+Function|document\.write|console\.log)\b/.test(appJs));
+check('Zero el.style writes in app.js', !/\.style\./.test(appJs));
+check('Zero transition: all in CSS', !/transition\s*:\s*all\b/i.test(mainCss + tokensCss));
+check('Zero url("data: in CSS', !/url\(\s*["']?data:/i.test(mainCss + tokensCss));
+check('overflow-x: clip on html & body', /html\s*\{[\s\S]*?overflow-x\s*:\s*clip/.test(mainCss) && /body\s*\{[\s\S]*?overflow-x\s*:\s*clip/.test(mainCss));
+check(':focus-visible and prefers-reduced-motion defined', mainCss.includes(':focus-visible') && mainCss.includes('prefers-reduced-motion'));
+
+// 4. Link security & relative resume.pdf
+const blankLinks = html.match(/<a\b[^>]*target="_blank"[^>]*>/gi) || [];
+const unsafeBlank = blankLinks.filter((tag) => !/rel="[^"]*noopener[^"]*noreferrer[^"]*"/i.test(tag));
+check('All target="_blank" links enforce rel="noopener noreferrer"', unsafeBlank.length === 0, `${blankLinks.length} links checked`);
+check('No hardcoded production resume.pdf URL in index.html', !html.includes('https://0xdnd.github.io/resume.pdf'));
+check('Relative resume.pdf link present', html.includes('href="resume.pdf"'));
+
+// 5. Verified content & structural invariants
+const tableRows = (html.match(/<tbody>[\s\S]*?<\/tbody>/i)?.[0].match(/<tr>/g) || []).length;
+check('Exactly 4 CTF/SOC semantic table rows', tableRows === 4, `${tableRows} rows`);
+
+const webCount = (html.match(/data-module-cat="web"/g) || []).length;
+const netCount = (html.match(/data-module-cat="netpentest"/g) || []).length;
+const coreCount = (html.match(/data-module-cat="core"/g) || []).length;
+const totalModules = webCount + netCount + coreCount;
+check('Exactly 32 verified HTB Academy modules (15/10/7)', totalModules === 32 && webCount === 15 && netCount === 10 && coreCount === 7, `${totalModules} (${webCount}/${netCount}/${coreCount})`);
+
+const zonePanels = ['israel', 'fortigate', 'siem', 'usa'].every((z) => html.includes(`data-zone-panel="${z}"`));
+check('All 4 ITQ topology zone panels present', zonePanels);
+
+check('Required branding, drawers & metrics present', [
+  'data-theme="light"',
+  '20,000+',
+  '650',
+  '60+',
+  'ITQ College',
+  'Cyber Security Implementer',
+  'Israel Defense Forces (IDF)',
+  'Defender by',
+  'Breaks things',
+  'out of curiosity.',
+  'id="htb-transcript"',
+  'id="itq-lab-details"',
+  'https://formspree.io/f/mzeplzva',
+  'name="_gotcha"'
+].every((token) => html.includes(token)));
+
+// 6. Strictly forbidden strings & PII leak check
+const combinedPublic = `${html}\n${readme}\n${appJs}`;
+const forbiddenChecks = [
+  ['Israel Ministry of Defense', /Israel Ministry of Defense/i],
+  ['Standalone MoD', /\bMoD\b/],
+  ['Phone PII (054-912-0911)', /054-912-0911/],
+  ['Email PII (danieldayan2512@gmail.com)', /danieldayan2512@gmail\.com/i],
+  ['Kerberoasting Replication typo', /Kerberoasting Replication/i],
+  ['Stale #writeups anchor', /#writeups/i],
+  ['Stale writeups section ID', /id="writeups"/i],
+  ['Numbered template eyebrows (01 // .. 06 //)', /0[1-6]\s*\/\//]
+];
+for (const [label, regex] of forbiddenChecks) {
+  check(`Forbidden absent: ${label}`, !regex.test(combinedPublic));
+}
+
+check('README.md synced to 20,000+ visitors & #labs', readme.includes('20,000+') && readme.includes('#labs') && !readme.includes('#ctf'));
+
+if (failures.length > 0) {
+  console.error(`\nAUDIT FAILED (${failures.length} issue(s)):\n- ${failures.join('\n- ')}`);
+  process.exit(1);
+}
+console.log('\nAUDIT PASSED: 100% OF INTEGRITY, SECURITY, AND ASSET CHECKS GREEN.');
